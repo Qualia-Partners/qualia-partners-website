@@ -60,7 +60,7 @@
 <text x="800.0" y="604" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">DATA STORE (NEON)</text>
 <rect x="783.0" y="616" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
 <text x="800.0" y="648" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Postgres in the cloud</text>
-<text x="800.0" y="676" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">WhatsApp, email, Discord</text>
+<text x="800.0" y="676" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">WhatsApp, email, SMS, Discord</text>
 <text x="800.0" y="704" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">People and projects index</text>
 <text x="800.0" y="732" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Portfolio and health data</text>
 <text x="800.0" y="760" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.50)">Separate schemas and roles</text>

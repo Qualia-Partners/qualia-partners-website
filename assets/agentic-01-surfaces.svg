@@ -46,7 +46,7 @@
 <text x="612.5" y="668" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">ACP or native</text>
 <text x="612.5" y="694" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">agent protocol</text>
 <rect x="435" y="760" width="355" height="200" rx="12" fill="url(#solid)" stroke="#0F2F5F" stroke-width="1.6" filter="url(#sh)"/>
-<text x="612.5" y="796" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#ffffff">CODING AGENTS</text>
+<text x="612.5" y="796" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#ffffff">AGENTS IN T3</text>
 <rect x="595.5" y="808" width="34" height="2" rx="1" fill="#ffffff" fill-opacity="0.72"/>
 <text x="612.5" y="840" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Hermes  ↔  ACP</text>
 <text x="612.5" y="868" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">OMP  ↔  ACP</text>

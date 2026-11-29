@@ -42,11 +42,16 @@
         <p class="eyebrow">Engineering notes</p>
         <h1>How I use AI agents</h1>
         <p>
-          I run four AI agents side by side: Hermes, Claude Code, Codex and Oh My Pi. Each keeps its own model
-          and permissions. They share skills, tools, data, memory and keys, and they work on the same machine.
+          Hermes is my always-on assistant, mostly for admin. Codex, Claude Code and Oh My Pi (OMP) do the coding.
           My main channel is T3 Code talking to OMP; OMP built this page and drew the diagrams.
-          Three diagrams show how it fits together. This is my setup as of today. By next week, who knows: it's moving that fast.
+          This is my setup as of today. By next week, who knows: it's moving that fast.
         </p>
+        <ul class="split">
+          <li><strong>Admin and code.</strong> Hermes runs my admin; coding agents write the code.</li>
+          <li><strong>Context and work.</strong> One long-running session per project keeps the context; subagents do the work.</li>
+          <li><strong>Workshop and showroom.</strong> Code and builds live on a Mac mini; Hermes and the portals run on a cloud server.</li>
+          <li><strong>Shared and private.</strong> Agents share skills, tools, data and memory; each has its own keys and permissions.</li>
+        </ul>
         <div class="author">
           <img class="author-photo" src="./assets/team/stefan.jpg" alt="Stefan van der Wel" width="72" height="72" />
           <div>
@@ -80,7 +85,7 @@
         <h2>One session per workstream.<br />Subagents underneath.</h2>
         <p>
           Every big piece of work gets one long-running session. DuneCity, my game, has one. So do the web portals,
-          the agent infrastructure and the book. I talk to that session and nothing else. It holds weeks of history:
+          the infrastructure and the book. I talk to that session and nothing else. It holds weeks of history:
           what we tried, what broke, what I decided and why.
         </p>
         <p>
@@ -94,6 +99,56 @@
           goes first.
         </p>
         <div class="rule"></div>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">In practice</p><h2>Four flows, start to finish</h2></div>
+        <div class="cards-grid cards-grid-2">
+          <article class="card"><h3>A new game feature, idea to play-test</h3><ol class="flow">
+            <li>I describe the feature to the DuneCity session in T3.</li>
+            <li>It plans and spawns workers. Each builds its part behind a switch that starts off.</li>
+            <li>Their tests run on AWS servers that start for the job and stop after it.</li>
+            <li>The integrator lands the passing work in the one shared build.</li>
+            <li>Minutes later the build is on my laptop with the feature on. I play-test and reply.</li>
+            <li>Nightly AWS runs gate the release.</li>
+          </ol><div class="card-accent"></div></article>
+          <article class="card"><h3>A change to a portal</h3><ol class="flow">
+            <li>I ask OMP in T3: say, add a chart to the finance dashboard.</li>
+            <li>It loads the portal skill: where that code lives and how it deploys.</li>
+            <li>It changes the code on the mini, runs the tests and commits.</li>
+            <li>It deploys over the private network, checks the live site and keeps the old version ready to roll back.</li>
+            <li>I open the dashboard and see it.</li>
+          </ol><div class="card-accent"></div></article>
+          <article class="card"><h3>This page and its LinkedIn post</h3><ol class="flow">
+            <li>I asked OMP to look at a WhatsApp chat where Hermes had drawn a first version of these diagrams.</li>
+            <li>It found the chat in my message archive in Neon.</li>
+            <li>It wrote with the shared how-to-write skill: David Ogilvy's 1982 memo plus my own voice.</li>
+            <li>It built the page and diagrams and published them here.</li>
+            <li>It signed in to LinkedIn in its own browser, using two logins I shared from 1Password and a code texted to my phone.</li>
+            <li>It saved the post as a draft for me to check and publish.</li>
+          </ol><div class="card-accent"></div></article>
+          <article class="card"><h3>A question in a group chat</h3><ol class="flow">
+            <li>Someone in a WhatsApp group tags the investment analyst about a stock.</li>
+            <li>Hermes picks it up and researches it.</li>
+            <li>It replies in the same chat with a reasoned call.</li>
+          </ol><div class="card-accent"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">What I've learned</p><h2>The habits that make it work</h2></div>
+        <div class="cards-grid">
+          <article class="card"><h3>"Done" isn't done</h3><p>Agents report success that didn't happen. A game feature only counts as tested when the game shows it fired, not when an agent says so.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>I'm the bottleneck</h3><p>So builds come to me first. New features land on my laptop in minutes, before the long test runs, so I can steer early.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>One build, switches for everything</h3><p>Every new behaviour ships switched off. Tests compare on and off in the same build, instead of a build per idea or per agent.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>I couldn't see the subagents</h3><p>So each session keeps one status record: what I asked for, who owns it, what's landed and what's waiting.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Rival agents, one workspace</h3><p>Codex, Claude Code and OMP can't talk to each other. A small tool lets them claim files, take turns on builds and leave each other notes.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Only the keys they need</h3><p>To draft the LinkedIn post I shared two logins with the agents' vault, not my whole password manager.</p><div class="card-accent"></div></article>
+        </div>
       </div>
     </section>
 
@@ -125,25 +180,11 @@
         <div class="cards-grid">
           <article class="card"><h3>Skills</h3><p>Written playbooks: how to deploy a portal, how to read a chat, how to write. One library in Git, installed into every agent. A skill says how. It grants no access.</p><div class="card-accent"></div></article>
           <article class="card"><h3>Tools</h3><p>Browser, GitHub, databases, search over my messages and deploy scripts. Same tools for every agent, switched on agent by agent.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Data store (Neon)</h3><p>A cloud Postgres database that holds the record: my WhatsApp, email and Discord messages, an index of the people and projects in them, and my portfolio and health data. Each source has its own section and access rules. Any agent can search it, so none has to ask me what was said.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Data store (Neon)</h3><p>A cloud Postgres database that holds the record: my WhatsApp, email, SMS and Discord messages, an index of the people and projects in them, and my portfolio and health data. Each source has its own section and access rules. Any agent can search it, so none has to ask me what was said.</p><div class="card-accent"></div></article>
           <article class="card"><h3>Hindsight memory</h3><p>Long-term memory across sessions and agents, also stored in Neon. Engineering decisions and fixes go in one shared bank. Personal memory lives in a separate one.</p><div class="card-accent"></div></article>
           <article class="card"><h3>1Password</h3><p>Each agent has its own vault and login, plus one shared vault for common keys. A key goes to the one program that needs it. Never into a prompt or a file.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Mac mini</h3><p>The always-on workshop. Every project, branch and build lives here. Agents claim the files they touch and take turns on builds.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Mac mini and cloud server</h3><p>The mini is the always-on workshop: every project, branch and build lives there. The cloud server is the showroom: Hermes and the portals run there, on a private network.</p><div class="card-accent"></div></article>
           <article class="card"><h3>Test and release pipeline</h3><p>Agents send tests for a fixed commit to a queue. It starts AWS servers on demand, runs the jobs and stops them when idle. Nightly and release runs must pass before anything ships. New dev builds land on my laptop within minutes so I can play-test, and portals deploy from reviewed commits with automatic rollback.</p><div class="card-accent"></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="cards">
-      <div class="wrap">
-        <div class="section-head"><p class="eyebrow">Plumbing</p><h2>How the pieces connect</h2></div>
-        <div class="cards-grid">
-          <article class="card"><h3>ACP</h3><p>Agent Client Protocol. A common way for a screen like T3 to drive any coding agent. I use it for Hermes and OMP.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>MCP</h3><p>Model Context Protocol. A common way to plug a tool into any agent. It's how the shared tools reach all four.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Native connections</h3><p>Claude Code and Codex connect to T3 through their makers' own interfaces instead.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>SSH and Tailscale</h3><p>A private network between my machines and the server. Agents deploy over it. Nothing administrative is open to the internet.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Caddy</h3><p>The web server. It handles HTTPS and sends each web address to the right portal.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Cloud server</h3><p>The showroom. Hermes and the portals run here, behind HTTPS and a private network.</p><div class="card-accent"></div></article>
         </div>
       </div>
     </section>

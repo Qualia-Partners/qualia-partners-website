@@ -93,7 +93,7 @@ def diagram1():
             ('Tern daemon', ['Owns panes, survives disconnects'])]
     hops = [('Message / reply',), ('ACP or native', 'agent protocol'), ('Authenticated API',), ('PTY / terminal I/O',)]
     bots = [('Hermes', ['Assistant loop on a server', 'Tools, skills and memory', 'Research, admin, schedules', 'Replies back to WhatsApp'], 'solid'),
-            ('Coding agents', ['Hermes  ↔  ACP', 'OMP  ↔  ACP', 'Claude Code  ↔  native SDK', 'Codex  ↔  app-server'], 'solid'),
+            ('Agents in T3', ['Hermes  ↔  ACP', 'OMP  ↔  ACP', 'Claude Code  ↔  native SDK', 'Codex  ↔  app-server'], 'solid'),
             ('Domain data', ['Postgres: portfolio, health', 'and property datasets', 'Refreshed by scheduled jobs', 'Dashboards, not agent chat'], 'white'),
             ('Running programs', ['Builds, tests, servers', 'Agent CLIs in panes', 'Long jobs stay visible', 'Not a hop for T3 / ACP'], 'white')]
     for i, x in enumerate(XS):
@@ -126,7 +126,7 @@ def diagram2():
     o.append(f'<text x="800" y="428" text-anchor="middle" font-size="16.5" fill="{TEXT}">Skill discovery · MCP clients · plugins and hooks · CLI wrappers</text>')
     caps = [('Shared skills', ['SKILL.md playbooks + helpers', 'One versioned Git library', 'Installed into every agent', 'Includes how to write', 'Procedures, not access'], 'white'),
             ('Shared tools', ['MCP servers + CLI tools', 'Browser, GitHub, databases', 'Message archive search', 'Portal deploy lanes', 'Enabled per agent'], 'white'),
-            ('Data store (Neon)', ['Postgres in the cloud', 'WhatsApp, email, Discord', 'People and projects index', 'Portfolio and health data', 'Separate schemas and roles'], 'white'),
+            ('Data store (Neon)', ['Postgres in the cloud', 'WhatsApp, email, SMS, Discord', 'People and projects index', 'Portfolio and health data', 'Separate schemas and roles'], 'white'),
             ('Hindsight memory', ['Long-term, cross-session', 'Shared engineering bank', 'Recall · reflect · retain', 'Also stored in Neon', 'Personal bank kept apart'], 'white'),
             ('1Password vaults', ['One vault per agent', '+ a shared operator vault', 'Caller identity, not shared', 'Injected at run time', 'No blanket key access'], 'dashed')]
     links = [('Load know-how', 'up'), ('Calls ↔ results', 'both'), ('Query / search', 'both'), ('Recall / retain', 'both'), ('Scoped injection', 'up')]
