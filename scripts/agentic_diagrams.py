@@ -78,7 +78,7 @@ def footer(y, text):
 
 
 def diagram1():
-    H = 1400
+    H = 1460
     o = head(H, 'Agentic setup · 01', 'How I work with my agents', 'Three surfaces to talk to agents, one where the results live')
     o += box(610, 170, 380, 86, 'Me', ['Tasks, context, approvals'], 'solid', 22)
     mid = [x + CW / 2 for x in XS]
@@ -94,7 +94,7 @@ def diagram1():
     hops = [('Message / reply',), ('ACP or native', 'agent protocol'), ('Authenticated API',), ('PTY / terminal I/O',)]
     bots = [('Hermes', ['Assistant loop on a server', 'Tools, skills and memory', 'Research, admin, schedules', 'Replies back to WhatsApp'], 'solid'),
             ('Agents in T3', ['Hermes  ↔  ACP', 'OMP  ↔  ACP', 'Claude Code  ↔  native SDK', 'Codex  ↔  app-server'], 'solid'),
-            ('Domain data', ['Postgres: portfolio, health', 'and property datasets', 'Refreshed by scheduled jobs', 'Dashboards, not agent chat'], 'white'),
+            ('Domain data', ['Postgres: portfolio, health', 'messages and property data', 'Refreshed by scheduled jobs', 'Read by Hermes and the portals'], 'white'),
             ('Running programs', ['Builds, tests, servers', 'Agent CLIs in panes', 'Long jobs stay visible', 'Not a hop for T3 / ACP'], 'white')]
     for i, x in enumerate(XS):
         cx = mid[i]
@@ -108,11 +108,13 @@ def diagram1():
         o += box(x, 760, CW, 200, t, ls, k, note_last=(i == 2))
     o += path(f'M{mid[1]} 960V1010H{mid[2]}V966', dashed=True)
     o += label(800, 1016, 'Agents build, test and deploy the portals over SSH')
-    o += banner(1070, 'Every agent draws on the same shared layer  →  see diagram 02',
+    o += path(f'M180 960V1070H1100V966')
+    o += label(640, 1076, 'Hermes reads the same data to answer me and run its bots')
+    o += banner(1130, 'Every agent draws on the same shared layer  →  see diagram 02',
                 'Skills, tools, long-term memory and secret vaults: shared foundations, separate sessions and permissions.')
-    o += banner(1172, 'One always-on Mac mini is the workshop; one cloud server is the showroom',
+    o += banner(1232, 'One always-on Mac mini is the workshop; one cloud server is the showroom',
                 'Code, worktrees and builds live on the mini. Hermes, the portals and their data run on the server.')
-    o += footer(1340, 'Logical routes, simplified for sharing.')
+    o += footer(1400, 'Logical routes, simplified for sharing.')
     return '\n'.join(o + ['</svg>'])
 
 
@@ -198,7 +200,7 @@ def diagram3():
 
 
 def main():
-    out = {'agentic-01-surfaces': (diagram1(), 1400), 'agentic-02-shared': (diagram2(), 1740),
+    out = {'agentic-01-surfaces': (diagram1(), 1460), 'agentic-02-shared': (diagram2(), 1740),
            'agentic-03-sessions': (diagram3(), 1260)}
     for name, (svg, _) in out.items():
         (ROOT / 'assets' / f'{name}.svg').write_text(svg + '\n')
