@@ -287,10 +287,6 @@ a{color:inherit;text-decoration:none;}
 .page-hero .author-name{margin:0 0 4px;font-size:16px;font-weight:800;letter-spacing:-0.02em;color:rgba(11,15,26,0.86);}
 .page-hero .author-bio{margin:0 0 8px;font-size:14px;line-height:1.65;max-width:70ch;}
 .author-link{font-size:13px;font-weight:750;color:var(--blue);}
-.split{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;max-width:900px;}
-.split li{font-size:14px;line-height:1.6;color:var(--muted);}
-.split strong{color:var(--blue);font-weight:750;}
 .flow{margin:0 0 16px;padding-left:20px;}
 .flow li{color:rgba(11,15,26,0.55);line-height:1.65;font-size:13px;margin:0 0 5px;padding-left:2px;}
 .flow li::marker{color:var(--blue);font-weight:750;}
-@media (max-width:760px){ .split{grid-template-columns:1fr;} }
