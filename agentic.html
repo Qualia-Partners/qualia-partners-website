@@ -65,7 +65,7 @@
           <figcaption>01: Where I talk to them. Full size as <a href="./assets/agentic-01-surfaces.svg">SVG</a> or <a href="./assets/agentic-01-surfaces.png">PNG</a>.</figcaption>
         </figure>
         <figure class="panel diagram">
-          <a href="./assets/agentic-02-shared.svg"><img src="./assets/agentic-02-shared.svg" alt="Diagram 02: shared skills, tools, Hindsight memory and 1Password vaults used by every agent" width="1600" height="1500" loading="lazy" /></a>
+          <a href="./assets/agentic-02-shared.svg"><img src="./assets/agentic-02-shared.svg" alt="Diagram 02: shared skills, tools, data, memory and keys used by every agent, and the test and release pipeline" width="1600" height="1740" loading="lazy" /></a>
           <figcaption>02: What they share. Full size as <a href="./assets/agentic-02-shared.svg">SVG</a> or <a href="./assets/agentic-02-shared.png">PNG</a>.</figcaption>
         </figure>
         <figure class="panel diagram">
@@ -131,6 +131,7 @@
           <article class="card"><h3>Hindsight memory</h3><p>Long-term memory across sessions and agents, also stored in Neon. Engineering decisions and fixes go in one shared bank. Personal memory lives in a separate one.</p><div class="card-accent"></div></article>
           <article class="card"><h3>1Password</h3><p>Each agent has its own vault and login, plus one shared vault for common keys. A key goes to the one program that needs it. Never into a prompt or a file.</p><div class="card-accent"></div></article>
           <article class="card"><h3>Mac mini</h3><p>The always-on workshop. Every project, branch and build lives here. Agents claim the files they touch and take turns on builds.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Test and release pipeline</h3><p>Agents send tests for a fixed commit to a queue. It starts AWS servers on demand, runs the jobs and stops them when idle. Nightly and release runs must pass before anything ships. New dev builds land on my laptop within minutes so I can play-test, and portals deploy from reviewed commits with automatic rollback.</p><div class="card-accent"></div></article>
         </div>
       </div>
     </section>

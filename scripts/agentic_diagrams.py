@@ -117,7 +117,7 @@ def diagram1():
 
 
 def diagram2():
-    H = 1500
+    H = 1740
     o = head(H, 'Agentic setup · 02', 'Shared capabilities and reuse', 'Different agents reuse the same foundations without becoming the same agent')
     for x, n in zip(XS, ['Hermes', 'Claude Code', 'Codex', 'OMP (Oh My Pi)']):
         o += box(x, 176, CW, 128, n, ['Own session, config, permissions', 'Own model subscription'], 'solid')
@@ -145,15 +145,23 @@ def diagram2():
     o += path('M748 1060H852', start=True)
     o.append(f'<text x="800" y="1046" text-anchor="middle" font-size="14" fill="{MUTED}">same host</text>')
     o += box(860, 960, 680, 200, 'Tern execution workbench', ['Persistent terminal panes', 'Long builds, tests and servers stay visible', 'Delegated workers run here', 'Also a user surface (see 01)'])
-    o.append(f'<text x="800" y="1242" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-0.4" fill="{INK}" fill-opacity="0.84">Skills tell agents how. Tools do. Neon holds the record. Hindsight remembers. 1Password holds the keys.</text>')
+    o += path('M400 1160V1220')
+    o += path('M1200 1160V1220')
+    o += label(800, 1196, 'Committed code goes to test and release')
+    o += box(60, 1220, 1480, 190, 'Test, build and release pipeline', [
+        'Test queue sends jobs for a frozen commit to AWS servers that start on demand and stop when idle',
+        'Nightly and release test runs gate every release; failures block it until fixed',
+        'GitHub CI builds each platform; new dev builds install on my laptop within minutes to play-test',
+        'Portals deploy from reviewed commits, check themselves live and roll back on failure'], 'tint')
+    o.append(f'<text x="800" y="1482" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-0.4" fill="{INK}" fill-opacity="0.84">Skills tell agents how. Tools do. Neon holds the record. Hindsight remembers. 1Password holds the keys.</text>')
     for i, t in enumerate(["Sharing a skill, tool or memory bank never extends one agent's permissions to another.",
                            "Model subscriptions stay in each agent's own login; memory is recall, not live chat sync."]):
-        o.append(f'<text x="800" y="{1286 + i * 32}" text-anchor="middle" font-size="17.5" fill="{MUTED}">{escape(t)}</text>')
-    o += path('M520 1386H580')
-    o.append(f'<text x="594" y="1392" font-size="16" fill="{TEXT}">Calls and data</text>')
-    o += path('M860 1386H920', dashed=True)
-    o.append(f'<text x="934" y="1392" font-size="16" fill="{TEXT}">Secret injection</text>')
-    o += footer(1458, 'Logical reuse map. Availability depends on host, installed adapters, memory bank and vault scope.')
+        o.append(f'<text x="800" y="{1526 + i * 32}" text-anchor="middle" font-size="17.5" fill="{MUTED}">{escape(t)}</text>')
+    o += path('M520 1626H580')
+    o.append(f'<text x="594" y="1632" font-size="16" fill="{TEXT}">Calls and data</text>')
+    o += path('M860 1626H920', dashed=True)
+    o.append(f'<text x="934" y="1632" font-size="16" fill="{TEXT}">Secret injection</text>')
+    o += footer(1698, 'Logical reuse map. Availability depends on host, installed adapters, memory bank and vault scope.')
     return '\n'.join(o + ['</svg>'])
 
 
@@ -190,7 +198,7 @@ def diagram3():
 
 
 def main():
-    out = {'agentic-01-surfaces': (diagram1(), 1400), 'agentic-02-shared': (diagram2(), 1500),
+    out = {'agentic-01-surfaces': (diagram1(), 1400), 'agentic-02-shared': (diagram2(), 1740),
            'agentic-03-sessions': (diagram3(), 1260)}
     for name, (svg, _) in out.items():
         (ROOT / 'assets' / f'{name}.svg').write_text(svg + '\n')
