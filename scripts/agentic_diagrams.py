@@ -154,8 +154,41 @@ def diagram2():
     return '\n'.join(o + ['</svg>'])
 
 
+def diagram3():
+    H = 1260
+    o = head(H, 'Agentic setup · 03', 'How I run the work', 'One long-running session per workstream. Subagents do the work underneath.')
+    o += box(610, 170, 380, 86, 'Me', ['Goals, decisions, play-testing'], 'solid', 22)
+    mid = [x + CW / 2 for x in XS]
+    o += path(f'M800 256V292M{mid[0]} 292H{mid[3]}', end=False)
+    sessions = [('DuneCity', ['Game development', 'Weeks of history and plans']),
+                ('Web portals', ['Finance, Health, Rentals', 'Builds and runs the dashboards']),
+                ('Infrastructure', ['Hermes, memory, skills', 'Keeps the fleet healthy']),
+                ('Peopling book', ['Research and chapters', 'Written in my voice'])]
+    subs = [['Integrator lands changes', 'Feature workers in parallel', 'Reviewers check the work', 'Test runs on a cloud queue'],
+            ['One builder per portal', 'Reviewer for each change', 'Deploys, then verifies live', 'Rolls back if it breaks'],
+            ['Scouts research problems', 'Workers fix and test', 'Reviewer before rollout', 'Deploys to every host'],
+            ['Researchers find sources', 'Drafter writes sections', 'Editor does the cold read', 'Quotes checked at source']]
+    for i, x in enumerate(XS):
+        cx = mid[i]
+        o += path(f'M{cx} 292V350')
+        o += box(x, 350, CW, 124, sessions[i][0] + ' session', sessions[i][1], 'solid')
+        o += path(f'M{cx} 474V560')
+        o += label(cx, 522, 'Spawns and steers')
+        o += box(x, 560, CW, 190, 'Subagents', subs[i])
+        o += path(f'M{cx} 750V812')
+    o += banner(812, 'Shared workspace on the Mac mini',
+                'One checkout and one build per project. Agents claim the files they touch, take turns on Git and builds, and leave notes for each other.')
+    o += banner(916, 'Visible in Tern, reported in one place',
+                'Long jobs run in terminal panes I can watch or step into. Each session keeps one status record of what is done and what is waiting.')
+    o.append(f'<text x="800" y="1090" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-0.4" fill="{INK}" fill-opacity="0.84">The session holds the context. Subagents hold the work.</text>')
+    o.append(f'<text x="800" y="1132" text-anchor="middle" font-size="17.5" fill="{MUTED}">I talk to one session per workstream. It plans, dispatches and tells me what changed; it doesn\'t get lost in the detail.</text>')
+    o += footer(1220, 'Simplified. The same pattern works in T3, a terminal or WhatsApp.')
+    return '\n'.join(o + ['</svg>'])
+
+
 def main():
-    out = {'agentic-01-surfaces': (diagram1(), 1400), 'agentic-02-shared': (diagram2(), 1500)}
+    out = {'agentic-01-surfaces': (diagram1(), 1400), 'agentic-02-shared': (diagram2(), 1500),
+           'agentic-03-sessions': (diagram3(), 1260)}
     for name, (svg, _) in out.items():
         (ROOT / 'assets' / f'{name}.svg').write_text(svg + '\n')
     if '--png' in sys.argv:

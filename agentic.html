@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="How Qualia Partners runs Hermes, Claude Code, Codex and Oh My Pi side by side: the surfaces used to direct them, and the skills, tools, memory and keys they share." />
-  <meta property="og:title" content="An agentic engineering setup | Qualia Partners" />
-  <meta property="og:description" content="Four AI agents, one cockpit, and a shared layer of skills, tools, memory and keys." />
+  <meta name="description" content="Stefan van der Wel on how he runs four AI agents side by side: where he talks to them, what they share, and how one long-running session per workstream directs the subagents that do the work." />
+  <meta name="author" content="Stefan van der Wel" />
+  <meta property="og:title" content="Four agents, one way of working | Qualia Partners" />
+  <meta property="og:description" content="How I run Hermes, Claude Code, Codex and Oh My Pi side by side, and why each workstream gets one long-running session." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://qualiapartners.com.au/agentic.html" />
   <meta property="og:image" content="https://qualiapartners.com.au/assets/agentic-01-surfaces.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="./assets/favicon.png" />
-  <title>An agentic engineering setup | Qualia Partners</title>
+  <title>Four agents, one way of working | Qualia Partners</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -38,77 +39,112 @@
   <main id="top">
     <section class="panel-shell">
       <div class="wrap panel page-hero">
-        <p class="eyebrow">Engineering notes · Stefan van der Wel, Director</p>
-        <h1>An agentic engineering setup</h1>
+        <p class="eyebrow">Engineering notes</p>
+        <h1>Four agents, one way of working</h1>
         <p>
-          I run four AI agents side by side: Hermes, Claude Code, Codex and Oh My Pi. They are not one super-agent.
-          Each keeps its own session, model and permissions, but they draw on the same skills, tools, memory and keys,
-          and they all work on the same machine. These two diagrams show how I reach them and what they share.
+          Most people ask which AI agent is best. Wrong question. The better one is how to get several of them
+          working together without stepping on each other. I run four side by side: Hermes, Claude Code, Codex
+          and Oh My Pi. Each keeps its own model and permissions. They share skills, tools, memory and keys,
+          and they work on the same machine. Three diagrams show how.
         </p>
+        <div class="author">
+          <img class="author-photo" src="./assets/team/stefan.jpg" alt="Stefan van der Wel" width="72" height="72" />
+          <div>
+            <p class="author-name">Stefan van der Wel</p>
+            <p class="author-bio">Director of Qualia Partners. Data and software architect with twenty years in insurance, banking and telecommunications. I design the data foundations companies need before AI can do anything useful, and I use agents like these every day to build them.</p>
+            <a class="author-link" href="./people.html#stefan-van-der-wel">Full bio &rarr;</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="diagrams">
       <div class="wrap diagrams-list">
         <figure class="panel diagram">
-          <a href="./assets/agentic-01-surfaces.svg"><img src="./assets/agentic-01-surfaces.svg" alt="Diagram 01: WhatsApp, T3 Code, web portals and Tern, and the route behind each surface" width="1600" height="1400" /></a>
-          <figcaption>01: Where I interact. Open full size as <a href="./assets/agentic-01-surfaces.svg">SVG</a> or <a href="./assets/agentic-01-surfaces.png">PNG</a>.</figcaption>
+          <a href="./assets/agentic-01-surfaces.svg"><img src="./assets/agentic-01-surfaces.svg" alt="Diagram 01: WhatsApp, T3 Code, web portals and Tern, and the route behind each" width="1600" height="1400" /></a>
+          <figcaption>01: Where I talk to them. Full size as <a href="./assets/agentic-01-surfaces.svg">SVG</a> or <a href="./assets/agentic-01-surfaces.png">PNG</a>.</figcaption>
         </figure>
         <figure class="panel diagram">
-          <a href="./assets/agentic-02-shared.svg"><img src="./assets/agentic-02-shared.svg" alt="Diagram 02: shared skills, tools, Hindsight memory and 1Password vaults reused by every agent" width="1600" height="1500" loading="lazy" /></a>
-          <figcaption>02: What the agents reuse. Open full size as <a href="./assets/agentic-02-shared.svg">SVG</a> or <a href="./assets/agentic-02-shared.png">PNG</a>.</figcaption>
+          <a href="./assets/agentic-02-shared.svg"><img src="./assets/agentic-02-shared.svg" alt="Diagram 02: shared skills, tools, Hindsight memory and 1Password vaults used by every agent" width="1600" height="1500" loading="lazy" /></a>
+          <figcaption>02: What they share. Full size as <a href="./assets/agentic-02-shared.svg">SVG</a> or <a href="./assets/agentic-02-shared.png">PNG</a>.</figcaption>
+        </figure>
+        <figure class="panel diagram">
+          <a href="./assets/agentic-03-sessions.svg"><img src="./assets/agentic-03-sessions.svg" alt="Diagram 03: one long-running session per workstream, each steering its own subagents" width="1600" height="1260" loading="lazy" /></a>
+          <figcaption>03: How I run the work. Full size as <a href="./assets/agentic-03-sessions.svg">SVG</a> or <a href="./assets/agentic-03-sessions.png">PNG</a>.</figcaption>
         </figure>
       </div>
     </section>
 
+    <section class="statement">
+      <div class="wrap statement-inner">
+        <h2>One session per workstream.<br />Subagents underneath.</h2>
+        <p>
+          Every big piece of work gets one long-running session. DuneCity, my game, has one. So do the web portals,
+          the agent infrastructure and the book. I talk to that session and nothing else. It holds weeks of history:
+          what we tried, what broke, what I decided and why.
+        </p>
+        <p>
+          The session doesn't do the work itself. It spawns subagents. In DuneCity an integrator lands changes,
+          workers build features in parallel, reviewers check them and tests run on a cloud queue. The main session
+          plans, steers and tells me what changed. When I want to play-test, the latest build is already on my laptop.
+        </p>
+        <p>
+          It works for the same reason a good project lead does. Not because the lead is the best engineer, but because
+          someone has to keep the whole picture while everyone else gets their hands dirty. Mix the two and the context
+          goes first.
+        </p>
+        <div class="rule"></div>
+      </div>
+    </section>
+
     <section class="cards">
       <div class="wrap">
-        <div class="section-head"><p class="eyebrow">The agents</p><h2>Four engines, each with its own strengths</h2></div>
+        <div class="section-head"><p class="eyebrow">The agents</p><h2>Four engines, each good at something</h2></div>
         <div class="cards-grid cards-grid-2">
-          <article class="card"><h3>Hermes</h3><p>Open-source assistant agent running around the clock on a cloud server. Answers on WhatsApp, handles research, admin and scheduled jobs, and can search the message archive.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Claude Code</h3><p>Anthropic's coding agent, used for deep engineering work across the repositories.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Codex</h3><p>OpenAI's coding agent, driven through its app-server protocol. A second strong engineer on a different model family.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>OMP (Oh My Pi)</h3><p>An open, highly scriptable coding-agent harness. Good at orchestrating subagents and long-running delegated jobs, and can fail over between model providers.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Hermes</h3><p>An open-source assistant that runs all day on a cloud server. It answers me on WhatsApp, does research and admin, and runs scheduled jobs.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Claude Code</h3><p>Anthropic's coding agent. My main tool for deep engineering work.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Codex</h3><p>OpenAI's coding agent. A second strong engineer on a different model, so one can check the other.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Oh My Pi (OMP)</h3><p>An open coding agent that's easy to script. Good at running teams of subagents and long jobs, and it can switch between model providers.</p><div class="card-accent"></div></article>
         </div>
       </div>
     </section>
 
     <section class="cards">
       <div class="wrap">
-        <div class="section-head"><p class="eyebrow">Surfaces</p><h2>Where I direct the work</h2></div>
+        <div class="section-head"><p class="eyebrow">Where I talk to them</p><h2>Four surfaces</h2></div>
         <div class="cards-grid cards-grid-2">
-          <article class="card"><h3>WhatsApp</h3><p>The always-on channel. A messaging gateway checks who is speaking and routes the chat to Hermes; replies, files and images come back in the same thread.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>T3 Code</h3><p>One cockpit for all four agents: a single thread list with streamed replies, approvals, diffs, Git worktrees and previews. T3 is not an agent; its server translates between the interface and each agent's protocol.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Web portals</h3><p>Dashboards for the things I am working on: finance, health, property and Signalroom research. Behind HTTPS and owner sign-in. They present data rather than chat, and the agents build, test and deploy them.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Tern</h3><p>A persistent terminal workspace. Its daemon owns the panes, so long builds, tests, servers and delegated agent workers keep running and stay visible after I disconnect.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>WhatsApp</h3><p>Always with me. A gateway checks who's speaking and passes the message to Hermes. Replies, files and images come back in the same chat.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>T3 Code</h3><p>One screen for all four agents: threads, approvals, code changes and previews. T3 isn't an agent. It translates between the screen and each agent.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Web portals</h3><p>My own dashboards for finance, health, property and research. Private and behind sign-in. They show results, they don't chat. The agents build and deploy them.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Tern</h3><p>A terminal workspace that keeps running when I log off. Long builds, tests and subagents stay visible, and I can step in at any time.</p><div class="card-accent"></div></article>
         </div>
       </div>
     </section>
 
     <section class="cards">
       <div class="wrap">
-        <div class="section-head"><p class="eyebrow">Shared foundations</p><h2>What every agent reuses</h2></div>
+        <div class="section-head"><p class="eyebrow">What they share</p><h2>Same foundations, separate permissions</h2></div>
         <div class="cards-grid">
-          <article class="card"><h3>Shared skills</h3><p>Playbooks written as <code>SKILL.md</code> files with references and helper scripts, kept in one versioned Git catalogue and installed into every agent. A skill says how to do something; it grants no access.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Shared tools</h3><p>MCP servers and command-line tools: browser, GitHub, databases, the correspondence archive and portal deployment. The same back end, enabled and authorised per agent.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Hindsight memory</h3><p>Long-term memory across sessions and agents. A shared engineering bank holds decisions, fixes and curated project pages; agents recall, reflect and retain. Personal memory lives in a separate bank.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>1Password vaults</h3><p>Every agent has its own vault and service account, plus one shared operator vault. Secrets are injected into the one process that needs them, never into prompts, files or memory.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Mac mini workspace</h3><p>The always-on home for every repository, worktree and build. Agents share one staging checkout and one build, and record who owns which files.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Tern workbench</h3><p>The same terminal daemon seen from the agents' side: where they run commands and watch output, on the same host as the files.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Skills</h3><p>Written playbooks: how to deploy a portal, how to read a chat, how to write. One library in Git, installed into every agent. A skill says how. It grants no access.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Tools</h3><p>Browser, GitHub, databases, my message archive and deploy scripts. Same tools for every agent, switched on agent by agent.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Hindsight memory</h3><p>Long-term memory across sessions and agents. Engineering decisions and fixes go in one shared bank. Personal memory lives in a separate one.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>1Password</h3><p>Each agent has its own vault and login, plus one shared vault for common keys. A key goes to the one program that needs it. Never into a prompt or a file.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Mac mini</h3><p>The always-on workshop. Every project, branch and build lives here. Agents claim the files they touch and take turns on builds.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Cloud server</h3><p>The showroom. Hermes, the portals and their data run here, behind HTTPS and a private network.</p><div class="card-accent"></div></article>
         </div>
       </div>
     </section>
 
     <section class="cards">
       <div class="wrap">
-        <div class="section-head"><p class="eyebrow">Protocols and plumbing</p><h2>How the pieces connect</h2></div>
+        <div class="section-head"><p class="eyebrow">Plumbing</p><h2>How the pieces connect</h2></div>
         <div class="cards-grid">
-          <article class="card"><h3>ACP</h3><p>Agent Client Protocol: a standard way for an interface to drive any coding agent, covering prompts, tool calls, permissions and streaming. T3 uses it for Hermes and OMP.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>MCP</h3><p>Model Context Protocol: a standard way to plug tools and data into any agent. It is how the shared tools reach every harness.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Native SDK and app-server</h3><p>Claude Code and Codex connect through their own first-party interfaces rather than ACP.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>SSH and Tailscale</h3><p>A private network between the mini, laptops and the cloud server. Agents deploy and administer over it; nothing administrative is exposed publicly.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Caddy</h3><p>The web server on the cloud host: automatic HTTPS for each portal and routing from hostname to application.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Postgres</h3><p>Managed database behind the portals, with separate schemas and roles for each data source.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>ACP</h3><p>Agent Client Protocol. A common way for a screen like T3 to drive any coding agent. I use it for Hermes and OMP.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>MCP</h3><p>Model Context Protocol. A common way to plug a tool into any agent. It's how the shared tools reach all four.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Native connections</h3><p>Claude Code and Codex connect to T3 through their makers' own interfaces instead.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>SSH and Tailscale</h3><p>A private network between my machines and the server. Agents deploy over it. Nothing administrative is open to the internet.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Caddy</h3><p>The web server. It handles HTTPS and sends each web address to the right portal.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Postgres</h3><p>The database behind the portals, with each data source kept in its own section.</p><div class="card-accent"></div></article>
         </div>
       </div>
     </section>
@@ -116,19 +152,19 @@
     <section class="statement">
       <div class="wrap statement-inner">
         <h2>Skills tell agents how. Tools do.<br />Hindsight remembers. 1Password holds the keys.</h2>
-        <p>Shared infrastructure is not shared permission: each agent gets only what its own identity is granted. Shared memory is not a shared conversation: agents recall facts, they do not read each other's chats.</p>
-        <p>One workshop, one showroom: code and builds live on an always-on Mac mini, while the assistant and portals run on a cloud server. Laptops and phone are just screens.</p>
+        <p>Sharing a tool doesn't share permission. Each agent gets what its own login allows. Sharing memory doesn't share a conversation either: agents recall facts, they don't read each other's chats.</p>
+        <p>None of this makes the agents smarter. It makes them work together. That turned out to be the harder problem.</p>
         <div class="rule"></div>
       </div>
     </section>
 
     <section class="cta">
       <div class="wrap cta-inner">
-        <h2>Build the foundation for intelligent systems,</h2>
+        <h2>Want something like this for your team?</h2>
         <p>
-          Qualia Partners helps organisations establish the data foundations required to confidently adopt AI and advanced analytics.
+          The hard part isn't the agents. It's the shared context, data and access they work from. That's what Qualia Partners builds.
         </p>
-        <a class="btn btn-primary btn-wide" href="mailto:contact@qualiapartners.com.au">Contact Qualia Partners</a>
+        <a class="btn btn-primary btn-wide" href="mailto:contact@qualiapartners.com.au">Talk to us</a>
       </div>
     </section>
   </main>
