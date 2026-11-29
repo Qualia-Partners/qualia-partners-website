@@ -3,6 +3,7 @@
 
 Usage: python3 scripts/agentic_diagrams.py [--png]
 --png renders assets/agentic-*.png with headless Google Chrome (macOS path).
+Diagram 01 doubles as the image for social posts.
 """
 import subprocess
 import sys
@@ -88,7 +89,7 @@ def footer(y, text):
 
 
 def diagram1():
-    H = 1460
+    H = 1690
     o = head(H, 'Agentic setup · 01', 'How I work with my agents', 'Three surfaces to talk to agents, one where the results live')
     o += box(610, 170, 380, 86, 'Me', ['Tasks, context, approvals'], 'solid', 22)
     mid = [x + CW / 2 for x in XS]
@@ -120,11 +121,21 @@ def diagram1():
     o += label(800, 1016, 'Agents build, test and deploy the portals over SSH')
     o += path(f'M180 960V1070H1100V966')
     o += label(640, 1076, 'Hermes reads the same data to answer me and run its bots')
-    o += banner(1130, 'Every agent draws on the same shared layer  →  see diagram 02',
-                'Skills, tools, long-term memory and secret vaults: shared foundations, separate sessions and permissions.')
-    o += banner(1232, 'One always-on Mac mini is the workshop; one cloud server is the showroom',
-                'Code, worktrees and builds live on the mini. Hermes and the portals run on the server. Most data sits in Neon.')
-    o += footer(1400, 'Logical routes, simplified for sharing.')
+    o += box(60, 1130, 1480, 444, 'Shared capabilities', [], 'tint')
+    o.append(f'<text x="800" y="1192" text-anchor="middle" font-size="16.5" fill="{TEXT}">Every agent uses these. Sharing one never extends an agent\'s permissions.</text>')
+    shared = [('Skills', ['Playbooks in one Git library', 'How to deploy, how to write', 'Procedures, not access']),
+              ('Tools', ['Browser, GitHub, databases', 'Message archive search', 'Enabled per agent']),
+              ('Data store (Neon)', ['WhatsApp, email, SMS, Discord', 'Portfolio and health data', 'Separate schemas and roles']),
+              ('Hindsight memory', ['Long-term, across sessions', 'Shared engineering bank', 'Personal bank kept apart']),
+              ('1Password', ['One vault per agent', 'One shared by coding agents', 'Keys injected at run time'])]
+    stages = [('Workshop (Mac mini)', ['Git repos, one shared build per project', 'Tern terminals run the long jobs', 'Agents claim files and take turns']),
+              ('Test', ['Jobs run against a frozen commit', 'AWS servers start on demand, stop when idle', 'Nightly and release runs gate every release']),
+              ('Deploy', ['GitHub CI builds each platform', 'Dev builds reach my laptop in minutes', 'Portals deploy from reviewed commits, with rollback'])]
+    for row, y in ((shared, 1214), (stages, 1390)):
+        w = (1480 - 48 - (len(row) - 1) * 16) / len(row)
+        for i, (t, ls) in enumerate(row):
+            o += box(84 + i * (w + 16), y, w, 160, t, ls, title_size=16)
+    o += footer(1640, 'Logical routes, simplified for sharing.')
     return '\n'.join(o + ['</svg>'])
 
 
@@ -207,16 +218,20 @@ def diagram3():
     return '\n'.join(o + ['</svg>'])
 
 
+def shoot(svg_path, w, h, png_path):
+    subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+                    f'--window-size={w},{h}', f'--screenshot={png_path}', Path(svg_path).as_uri()],
+                   check=True, capture_output=True)
+
+
 def main():
-    out = {'agentic-01-surfaces': (diagram1(), 1460), 'agentic-02-shared': (diagram2(), 1850),
+    out = {'agentic-01-surfaces': (diagram1(), 1690), 'agentic-02-shared': (diagram2(), 1850),
            'agentic-03-sessions': (diagram3(), 1260)}
     for name, (svg, _) in out.items():
         (ROOT / 'assets' / f'{name}.svg').write_text(svg + '\n')
     if '--png' in sys.argv:
         for name, (_, h) in out.items():
-            subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-                            f'--window-size={W},{h}', f'--screenshot={ROOT / "assets" / f"{name}.png"}',
-                            (ROOT / 'assets' / f'{name}.svg').as_uri()], check=True, capture_output=True)
+            shoot(ROOT / 'assets' / f'{name}.svg', W, h, ROOT / 'assets' / f'{name}.png')
 
 
 if __name__ == '__main__':
