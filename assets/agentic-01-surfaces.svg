@@ -62,7 +62,7 @@
 <rect x="810" y="520" width="355" height="92" rx="12" fill="#eef2f8" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
 <text x="987.5" y="556" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">CADDY + SIGN-IN</text>
 <rect x="970.5" y="568" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
-<text x="987.5" y="600" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">HTTPS, owner-only access</text>
+<text x="987.5" y="600" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">HTTPS, sign-in on private data</text>
 <path d="M987.5 612V760" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
 <rect x="900.4" y="659" width="174.2" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
 <text x="987.5" y="680" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Authenticated API</text>
@@ -77,7 +77,7 @@
 <rect x="1185" y="352" width="355" height="124" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
 <text x="1362.5" y="388" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">TERN</text>
 <rect x="1345.5" y="400" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
-<text x="1362.5" y="432" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Terminal panes and workspaces</text>
+<text x="1362.5" y="432" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Terminals that keep running</text>
 <text x="1362.5" y="460" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Watch and steer live work</text>
 <path d="M1362.5 476V520" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
 <rect x="1185" y="520" width="355" height="92" rx="12" fill="#eef2f8" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>

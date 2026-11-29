@@ -86,10 +86,10 @@ def diagram1():
     tops = [('WhatsApp', ['Messages, voice notes, media', 'Always-on, on my phone']),
             ('T3 Code', ['Threads, approvals and diffs', 'One cockpit for every agent']),
             ('Web portals', ['Finance · Health · Rentals', 'Signalroom research']),
-            ('Tern', ['Terminal panes and workspaces', 'Watch and steer live work'])]
+            ('Tern', ['Terminals that keep running', 'Watch and steer live work'])]
     mids = [('Messaging gateway', ['Identity checks, chat routing']),
             ('T3 server', ['Threads, worktrees, Git']),
-            ('Caddy + sign-in', ['HTTPS, owner-only access']),
+            ('Caddy + sign-in', ['HTTPS, sign-in on private data']),
             ('Tern daemon', ['Owns panes, survives disconnects'])]
     hops = [('Message / reply',), ('ACP or native', 'agent protocol'), ('Authenticated API',), ('PTY / terminal I/O',)]
     bots = [('Hermes', ['Assistant loop on a server', 'Tools, skills and memory', 'Research, admin, schedules', 'Replies back to WhatsApp'], 'solid'),
@@ -139,17 +139,15 @@ def diagram2():
         o += path(f'M{cx} 568V454' if d == 'up' else f'M{cx} 454V562', dashed=(k == 'dashed'), start=(d == 'both'))
         o += label(cx, 517, lt)
         o += box(x, 568, cw5, 220, t, ls, k, note_last=True)
-    o += path('M440 788V868H400V960')
-    o += label(220, 880, 'Direct execution / SSH')
-    o += path('M520 788V840H1200V960')
-    o += label(1370, 880, 'Commands ↔ output')
-    o += box(60, 960, 680, 200, 'Project workspace (Mac mini)', ['Files · Git repos and worktrees · tests', 'One staging checkout, one shared build', 'OS and repo permissions still apply', 'Shared files ≠ safe concurrent edits'])
-    o += path('M748 1060H852', start=True)
-    o.append(f'<text x="800" y="1046" text-anchor="middle" font-size="14" fill="{MUTED}">same host</text>')
-    o += box(860, 960, 680, 200, 'Tern execution workbench', ['Persistent terminal panes', 'Long builds, tests and servers stay visible', 'Delegated workers run here', 'Also a user surface (see 01)'])
-    o += path('M400 1160V1220')
-    o += path('M1200 1160V1220')
-    o += label(800, 1196, 'Committed code goes to test and release')
+    o += path('M500 788V960')
+    o += label(500, 880, 'Edit files · run commands')
+    o += box(60, 960, 1480, 200, 'Mac mini workshop', [
+        'Files: Git repos and worktrees, with one staging checkout and one shared build per project',
+        'Terminals: Tern keeps long builds, tests and delegated workers running where I can watch them',
+        'Same machine. The files are what gets changed; the terminals are where the work runs',
+        'OS and repo permissions still apply. Shared files ≠ safe concurrent edits'])
+    o += path('M800 1160V1220')
+    o += label(800, 1192, 'Committed code goes to test and release')
     o += box(60, 1220, 1480, 190, 'Test, build and release pipeline', [
         'Test queue sends jobs for a frozen commit to AWS servers that start on demand and stop when idle',
         'Nightly and release test runs gate every release; failures block it until fixed',

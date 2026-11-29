@@ -86,32 +86,19 @@
 <text x="1398.3999999999999" y="704" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Caller identity, not shared</text>
 <text x="1398.3999999999999" y="732" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Injected at run time</text>
 <text x="1398.3999999999999" y="760" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.50)">No blanket key access</text>
-<path d="M440 788V868H400V960" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<rect x="111.4" y="859" width="217.2" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
-<text x="220" y="880" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Direct execution / SSH</text>
-<path d="M520 788V840H1200V960" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<rect x="1282.9" y="859" width="174.2" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
-<text x="1370" y="880" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Commands ↔ output</text>
-<rect x="60" y="960" width="680" height="200" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
-<text x="400.0" y="996" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">PROJECT WORKSPACE (MAC MINI)</text>
-<rect x="383.0" y="1008" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
-<text x="400.0" y="1040" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Files · Git repos and worktrees · tests</text>
-<text x="400.0" y="1068" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">One staging checkout, one shared build</text>
-<text x="400.0" y="1096" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">OS and repo permissions still apply</text>
-<text x="400.0" y="1124" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Shared files ≠ safe concurrent edits</text>
-<path d="M748 1060H852" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)" marker-start="url(#arr)"/>
-<text x="800" y="1046" text-anchor="middle" font-size="14" fill="rgba(11,15,26,0.50)">same host</text>
-<rect x="860" y="960" width="680" height="200" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
-<text x="1200.0" y="996" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">TERN EXECUTION WORKBENCH</text>
-<rect x="1183.0" y="1008" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
-<text x="1200.0" y="1040" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Persistent terminal panes</text>
-<text x="1200.0" y="1068" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Long builds, tests and servers stay visible</text>
-<text x="1200.0" y="1096" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Delegated workers run here</text>
-<text x="1200.0" y="1124" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Also a user surface (see 01)</text>
-<path d="M400 1160V1220" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<path d="M1200 1160V1220" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<rect x="618.3" y="1175" width="363.4" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
-<text x="800" y="1196" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Committed code goes to test and release</text>
+<path d="M500 788V960" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="378.5" y="859" width="243.0" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="500" y="880" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Edit files · run commands</text>
+<rect x="60" y="960" width="1480" height="200" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="800.0" y="996" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">MAC MINI WORKSHOP</text>
+<rect x="783.0" y="1008" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="800.0" y="1040" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Files: Git repos and worktrees, with one staging checkout and one shared build per project</text>
+<text x="800.0" y="1068" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Terminals: Tern keeps long builds, tests and delegated workers running where I can watch them</text>
+<text x="800.0" y="1096" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Same machine. The files are what gets changed; the terminals are where the work runs</text>
+<text x="800.0" y="1124" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">OS and repo permissions still apply. Shared files ≠ safe concurrent edits</text>
+<path d="M800 1160V1220" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="618.3" y="1171" width="363.4" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="800" y="1192" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Committed code goes to test and release</text>
 <rect x="60" y="1220" width="1480" height="190" rx="12" fill="#eef2f8" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
 <text x="800.0" y="1256" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">TEST, BUILD AND RELEASE PIPELINE</text>
 <rect x="783.0" y="1268" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
