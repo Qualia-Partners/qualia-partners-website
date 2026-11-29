@@ -31,54 +31,65 @@
 <rect x="60" y="360" width="1480" height="88" rx="12" fill="#eef2f8" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
 <text x="800.0" y="396" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">PER-AGENT INTEGRATION ADAPTERS</text>
 <text x="800" y="428" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Skill discovery · MCP clients · plugins and hooks · CLI wrappers</text>
-<path d="M237.5 568V454" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<rect x="167.6" y="496" width="139.8" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
-<text x="237.5" y="517" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Load know-how</text>
-<rect x="60" y="568" width="355" height="220" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
-<text x="237.5" y="604" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">SHARED SKILLS</text>
-<rect x="220.5" y="616" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
-<text x="237.5" y="648" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">SKILL.md playbooks + helpers</text>
-<text x="237.5" y="676" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">One versioned Git catalogue</text>
-<text x="237.5" y="704" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Installed into every agent</text>
-<text x="237.5" y="732" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Native discovery per agent</text>
-<text x="237.5" y="760" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.50)">Procedures, not access</text>
-<path d="M612.5 454V562" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)" marker-start="url(#arr)"/>
-<rect x="534.0" y="496" width="157.0" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
-<text x="612.5" y="517" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Calls ↔ results</text>
-<rect x="435" y="568" width="355" height="220" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
-<text x="612.5" y="604" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">SHARED TOOLS</text>
-<rect x="595.5" y="616" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
-<text x="612.5" y="648" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">MCP servers + CLI tools</text>
-<text x="612.5" y="676" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Browser, GitHub, databases</text>
-<text x="612.5" y="704" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Correspondence archive</text>
-<text x="612.5" y="732" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Portal deploy lanes</text>
-<text x="612.5" y="760" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.50)">Enabled per agent</text>
-<path d="M987.5 454V562" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)" marker-start="url(#arr)"/>
-<rect x="909.0" y="496" width="157.0" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
-<text x="987.5" y="517" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Recall / retain</text>
-<rect x="810" y="568" width="355" height="220" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
-<text x="987.5" y="604" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">HINDSIGHT MEMORY</text>
-<rect x="970.5" y="616" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
-<text x="987.5" y="648" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Long-term, cross-session</text>
-<text x="987.5" y="676" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Shared engineering bank</text>
-<text x="987.5" y="704" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Recall · reflect · retain</text>
-<text x="987.5" y="732" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Curated project pages</text>
-<text x="987.5" y="760" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.50)">Personal bank kept apart</text>
-<path d="M1362.5 568V454" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" stroke-dasharray="7 6" marker-end="url(#arr)"/>
-<rect x="1279.7" y="496" width="165.6" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
-<text x="1362.5" y="517" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Scoped injection</text>
-<rect x="1185" y="568" width="355" height="220" rx="12" fill="#ffffff" stroke="#123A73" stroke-width="1.6" stroke-dasharray="7 6" filter="url(#sh)"/>
-<text x="1362.5" y="604" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">1PASSWORD VAULTS</text>
-<rect x="1345.5" y="616" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
-<text x="1362.5" y="648" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">One vault per agent</text>
-<text x="1362.5" y="676" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">+ a shared operator vault</text>
-<text x="1362.5" y="704" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Caller identity, not shared</text>
-<text x="1362.5" y="732" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Injected at run time</text>
-<text x="1362.5" y="760" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.50)">No blanket key access</text>
-<path d="M560 788V868H400V960" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<rect x="141.4" y="859" width="217.2" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
-<text x="250" y="880" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Direct execution / SSH</text>
-<path d="M660 788V840H1200V960" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<path d="M201.6 568V454" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="131.7" y="496" width="139.8" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="201.6" y="517" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Load know-how</text>
+<rect x="60.0" y="568" width="283.2" height="220" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="201.6" y="604" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">SHARED SKILLS</text>
+<rect x="184.6" y="616" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="201.6" y="648" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">SKILL.md playbooks + helpers</text>
+<text x="201.6" y="676" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">One versioned Git library</text>
+<text x="201.6" y="704" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Installed into every agent</text>
+<text x="201.6" y="732" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Includes how to write</text>
+<text x="201.6" y="760" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.50)">Procedures, not access</text>
+<path d="M500.79999999999995 454V562" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="422.29999999999995" y="496" width="157.0" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="500.79999999999995" y="517" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Calls ↔ results</text>
+<rect x="359.2" y="568" width="283.2" height="220" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="500.79999999999995" y="604" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">SHARED TOOLS</text>
+<rect x="483.79999999999995" y="616" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="500.79999999999995" y="648" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">MCP servers + CLI tools</text>
+<text x="500.79999999999995" y="676" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Browser, GitHub, databases</text>
+<text x="500.79999999999995" y="704" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Message archive search</text>
+<text x="500.79999999999995" y="732" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Portal deploy lanes</text>
+<text x="500.79999999999995" y="760" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.50)">Enabled per agent</text>
+<path d="M800.0 454V562" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="725.8" y="496" width="148.39999999999998" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="800.0" y="517" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Query / search</text>
+<rect x="658.4" y="568" width="283.2" height="220" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="800.0" y="604" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">DATA STORE (NEON)</text>
+<rect x="783.0" y="616" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="800.0" y="648" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Postgres in the cloud</text>
+<text x="800.0" y="676" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">WhatsApp, email, Discord</text>
+<text x="800.0" y="704" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">People and projects index</text>
+<text x="800.0" y="732" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Portfolio and health data</text>
+<text x="800.0" y="760" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.50)">Separate schemas and roles</text>
+<path d="M1099.1999999999998 454V562" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="1020.6999999999998" y="496" width="157.0" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="1099.1999999999998" y="517" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Recall / retain</text>
+<rect x="957.5999999999999" y="568" width="283.2" height="220" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1099.1999999999998" y="604" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">HINDSIGHT MEMORY</text>
+<rect x="1082.1999999999998" y="616" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="1099.1999999999998" y="648" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Long-term, cross-session</text>
+<text x="1099.1999999999998" y="676" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Shared engineering bank</text>
+<text x="1099.1999999999998" y="704" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Recall · reflect · retain</text>
+<text x="1099.1999999999998" y="732" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Also stored in Neon</text>
+<text x="1099.1999999999998" y="760" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.50)">Personal bank kept apart</text>
+<path d="M1398.3999999999999 568V454" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<rect x="1315.6" y="496" width="165.6" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="1398.3999999999999" y="517" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Scoped injection</text>
+<rect x="1256.8" y="568" width="283.2" height="220" rx="12" fill="#ffffff" stroke="#123A73" stroke-width="1.6" stroke-dasharray="7 6" filter="url(#sh)"/>
+<text x="1398.3999999999999" y="604" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">1PASSWORD VAULTS</text>
+<rect x="1381.3999999999999" y="616" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="1398.3999999999999" y="648" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">One vault per agent</text>
+<text x="1398.3999999999999" y="676" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">+ a shared operator vault</text>
+<text x="1398.3999999999999" y="704" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Caller identity, not shared</text>
+<text x="1398.3999999999999" y="732" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Injected at run time</text>
+<text x="1398.3999999999999" y="760" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.50)">No blanket key access</text>
+<path d="M440 788V868H400V960" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="111.4" y="859" width="217.2" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="220" y="880" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Direct execution / SSH</text>
+<path d="M520 788V840H1200V960" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
 <rect x="1282.9" y="859" width="174.2" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
 <text x="1370" y="880" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Commands ↔ output</text>
 <rect x="60" y="960" width="680" height="200" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
@@ -97,7 +108,7 @@
 <text x="1200.0" y="1068" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Long builds, tests and servers stay visible</text>
 <text x="1200.0" y="1096" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Delegated workers run here</text>
 <text x="1200.0" y="1124" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Also a user surface (see 01)</text>
-<text x="800" y="1242" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-0.4" fill="#0b0f1a" fill-opacity="0.84">Skills tell agents how. Tools do. Hindsight remembers. 1Password holds the keys.</text>
+<text x="800" y="1242" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-0.4" fill="#0b0f1a" fill-opacity="0.84">Skills tell agents how. Tools do. Neon holds the record. Hindsight remembers. 1Password holds the keys.</text>
 <text x="800" y="1286" text-anchor="middle" font-size="17.5" fill="rgba(11,15,26,0.50)">Sharing a skill, tool or memory bank never extends one agent&#x27;s permissions to another.</text>
 <text x="800" y="1318" text-anchor="middle" font-size="17.5" fill="rgba(11,15,26,0.50)">Model subscriptions stay in each agent&#x27;s own login; memory is recall, not live chat sync.</text>
 <path d="M520 1386H580" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>

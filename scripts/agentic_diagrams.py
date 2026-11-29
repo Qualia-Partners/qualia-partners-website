@@ -124,25 +124,28 @@ def diagram2():
         o += path(f'M{x + CW / 2} 304V360')
     o += box(60, 360, 1480, 88, 'Per-agent integration adapters', [], 'tint')
     o.append(f'<text x="800" y="428" text-anchor="middle" font-size="16.5" fill="{TEXT}">Skill discovery · MCP clients · plugins and hooks · CLI wrappers</text>')
-    caps = [('Shared skills', ['SKILL.md playbooks + helpers', 'One versioned Git catalogue', 'Installed into every agent', 'Native discovery per agent', 'Procedures, not access'], 'white'),
-            ('Shared tools', ['MCP servers + CLI tools', 'Browser, GitHub, databases', 'Correspondence archive', 'Portal deploy lanes', 'Enabled per agent'], 'white'),
-            ('Hindsight memory', ['Long-term, cross-session', 'Shared engineering bank', 'Recall · reflect · retain', 'Curated project pages', 'Personal bank kept apart'], 'white'),
+    caps = [('Shared skills', ['SKILL.md playbooks + helpers', 'One versioned Git library', 'Installed into every agent', 'Includes how to write', 'Procedures, not access'], 'white'),
+            ('Shared tools', ['MCP servers + CLI tools', 'Browser, GitHub, databases', 'Message archive search', 'Portal deploy lanes', 'Enabled per agent'], 'white'),
+            ('Data store (Neon)', ['Postgres in the cloud', 'WhatsApp, email, Discord', 'People and projects index', 'Portfolio and health data', 'Separate schemas and roles'], 'white'),
+            ('Hindsight memory', ['Long-term, cross-session', 'Shared engineering bank', 'Recall · reflect · retain', 'Also stored in Neon', 'Personal bank kept apart'], 'white'),
             ('1Password vaults', ['One vault per agent', '+ a shared operator vault', 'Caller identity, not shared', 'Injected at run time', 'No blanket key access'], 'dashed')]
-    links = [('Load know-how', 'up'), ('Calls ↔ results', 'both'), ('Recall / retain', 'both'), ('Scoped injection', 'up')]
-    for x, (t, ls, k), (lt, d) in zip(XS, caps, links):
-        cx = x + CW / 2
+    links = [('Load know-how', 'up'), ('Calls ↔ results', 'both'), ('Query / search', 'both'), ('Recall / retain', 'both'), ('Scoped injection', 'up')]
+    cw5 = (1480 - 4 * 16) / 5
+    for i, ((t, ls, k), (lt, d)) in enumerate(zip(caps, links)):
+        x = 60 + i * (cw5 + 16)
+        cx = x + cw5 / 2
         o += path(f'M{cx} 568V454' if d == 'up' else f'M{cx} 454V562', dashed=(k == 'dashed'), start=(d == 'both'))
         o += label(cx, 517, lt)
-        o += box(x, 568, CW, 220, t, ls, k, note_last=True)
-    o += path('M560 788V868H400V960')
-    o += label(250, 880, 'Direct execution / SSH')
-    o += path('M660 788V840H1200V960')
+        o += box(x, 568, cw5, 220, t, ls, k, note_last=True)
+    o += path('M440 788V868H400V960')
+    o += label(220, 880, 'Direct execution / SSH')
+    o += path('M520 788V840H1200V960')
     o += label(1370, 880, 'Commands ↔ output')
     o += box(60, 960, 680, 200, 'Project workspace (Mac mini)', ['Files · Git repos and worktrees · tests', 'One staging checkout, one shared build', 'OS and repo permissions still apply', 'Shared files ≠ safe concurrent edits'])
     o += path('M748 1060H852', start=True)
     o.append(f'<text x="800" y="1046" text-anchor="middle" font-size="14" fill="{MUTED}">same host</text>')
     o += box(860, 960, 680, 200, 'Tern execution workbench', ['Persistent terminal panes', 'Long builds, tests and servers stay visible', 'Delegated workers run here', 'Also a user surface (see 01)'])
-    o.append(f'<text x="800" y="1242" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-0.4" fill="{INK}" fill-opacity="0.84">Skills tell agents how. Tools do. Hindsight remembers. 1Password holds the keys.</text>')
+    o.append(f'<text x="800" y="1242" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-0.4" fill="{INK}" fill-opacity="0.84">Skills tell agents how. Tools do. Neon holds the record. Hindsight remembers. 1Password holds the keys.</text>')
     for i, t in enumerate(["Sharing a skill, tool or memory bank never extends one agent's permissions to another.",
                            "Model subscriptions stay in each agent's own login; memory is recall, not live chat sync."]):
         o.append(f'<text x="800" y="{1286 + i * 32}" text-anchor="middle" font-size="17.5" fill="{MUTED}">{escape(t)}</text>')

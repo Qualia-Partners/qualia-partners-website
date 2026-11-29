@@ -126,11 +126,11 @@
         <div class="section-head"><p class="eyebrow">What they share</p><h2>Same foundations, separate permissions</h2></div>
         <div class="cards-grid">
           <article class="card"><h3>Skills</h3><p>Written playbooks: how to deploy a portal, how to read a chat, how to write. One library in Git, installed into every agent. A skill says how. It grants no access.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Tools</h3><p>Browser, GitHub, databases, my message archive and deploy scripts. Same tools for every agent, switched on agent by agent.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Hindsight memory</h3><p>Long-term memory across sessions and agents. Engineering decisions and fixes go in one shared bank. Personal memory lives in a separate one.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Tools</h3><p>Browser, GitHub, databases, search over my messages and deploy scripts. Same tools for every agent, switched on agent by agent.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Data store (Neon)</h3><p>A cloud Postgres database that holds the record: my WhatsApp, email and Discord messages, an index of the people and projects in them, and my portfolio and health data. Each source has its own section and access rules. Any agent can search it, so none has to ask me what was said.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Hindsight memory</h3><p>Long-term memory across sessions and agents, also stored in Neon. Engineering decisions and fixes go in one shared bank. Personal memory lives in a separate one.</p><div class="card-accent"></div></article>
           <article class="card"><h3>1Password</h3><p>Each agent has its own vault and login, plus one shared vault for common keys. A key goes to the one program that needs it. Never into a prompt or a file.</p><div class="card-accent"></div></article>
           <article class="card"><h3>Mac mini</h3><p>The always-on workshop. Every project, branch and build lives here. Agents claim the files they touch and take turns on builds.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Cloud server</h3><p>The showroom. Hermes, the portals and their data run here, behind HTTPS and a private network.</p><div class="card-accent"></div></article>
         </div>
       </div>
     </section>
@@ -144,14 +144,14 @@
           <article class="card"><h3>Native connections</h3><p>Claude Code and Codex connect to T3 through their makers' own interfaces instead.</p><div class="card-accent"></div></article>
           <article class="card"><h3>SSH and Tailscale</h3><p>A private network between my machines and the server. Agents deploy over it. Nothing administrative is open to the internet.</p><div class="card-accent"></div></article>
           <article class="card"><h3>Caddy</h3><p>The web server. It handles HTTPS and sends each web address to the right portal.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Postgres</h3><p>The database behind the portals, with each data source kept in its own section.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Cloud server</h3><p>The showroom. Hermes and the portals run here, behind HTTPS and a private network.</p><div class="card-accent"></div></article>
         </div>
       </div>
     </section>
 
     <section class="statement">
       <div class="wrap statement-inner">
-        <h2>Skills tell agents how. Tools do.<br />Hindsight remembers. 1Password holds the keys.</h2>
+        <h2>Skills tell agents how. Tools do. Neon holds the record.<br />Hindsight remembers. 1Password holds the keys.</h2>
         <p>Sharing a tool doesn't share permission. Each agent gets what its own login allows. Sharing memory doesn't share a conversation either: agents recall facts, they don't read each other's chats.</p>
         <p>None of this makes the agents smarter. It makes them work together. That turned out to be the harder problem.</p>
         <div class="rule"></div>
