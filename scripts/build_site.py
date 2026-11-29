@@ -49,7 +49,7 @@ def build(output):
     # Refuse to mix generated output with sources or a previous build.
     output.mkdir(parents=True, exist_ok=False)
     # Explicit public site files only: never publish Git data, build tools or working notes.
-    for name in ('index.html', 'people.html', 'case-studies.html', 'style.css', 'script.js', 'CNAME'):
+    for name in ('index.html', 'people.html', 'case-studies.html', 'agentic.html', 'style.css', 'script.js', 'CNAME'):
         shutil.copy2(ROOT / name, output / name)
     shutil.copytree(ROOT / 'assets', output / 'assets')
     (output / 'peopling').mkdir()

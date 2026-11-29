@@ -18,6 +18,12 @@ Use a new output directory for each build. The builder copies only explicit
 public files and assets, then validates local links. Source files, Git metadata
 and build tools are excluded from the deployment artifact.
 
+## Agentic setup diagrams
+
+`agentic.html` embeds `assets/agentic-*.svg`; the PNG copies are for social
+sharing. Edit `scripts/agentic_diagrams.py`, not the generated files, then run
+`python3 scripts/agentic_diagrams.py --png` (needs Google Chrome on macOS).
+
 ## Peopling has moved
 
 Peopling is independently published at https://peopling.vanderwel.au/ from

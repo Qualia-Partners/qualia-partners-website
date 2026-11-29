@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1400" width="1600" height="1400" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Helvetica Neue, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#123A73"/></marker><radialGradient id="glow" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="#123A73" stop-opacity="0.12"/><stop offset="1" stop-color="#123A73" stop-opacity="0"/></radialGradient><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#f1f3f7"/><stop offset="1" stop-color="#ffffff"/></linearGradient><linearGradient id="solid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123A73"/><stop offset="1" stop-color="#0F2F5F"/></linearGradient><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="11" flood-color="#0b0f1a" flood-opacity="0.10"/></filter></defs>
+<rect width="1600" height="1400" fill="url(#bg)"/><rect width="1600" height="1400" fill="url(#glow)"/>
+<text x="60" y="58" font-size="15" font-weight="750" letter-spacing="2.2" fill="#123A73" fill-opacity="0.75">AGENTIC SETUP · 01</text>
+<text x="60" y="104" font-size="40" font-weight="800" letter-spacing="-1.2" fill="#0b0f1a" fill-opacity="0.86">How I work with my agents</text>
+<text x="60" y="140" font-size="19" fill="rgba(11,15,26,0.50)">Three surfaces to talk to agents, one where the results live</text>
+<rect x="610" y="170" width="380" height="86" rx="12" fill="url(#solid)" stroke="#0F2F5F" stroke-width="1.6" filter="url(#sh)"/>
+<text x="800.0" y="206" text-anchor="middle" font-size="22" font-weight="750" letter-spacing="1.6" fill="#ffffff">ME</text>
+<rect x="783.0" y="218" width="34" height="2" rx="1" fill="#ffffff" fill-opacity="0.72"/>
+<text x="800.0" y="250" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Tasks, context, approvals</text>
+<path d="M800 256V292M237.5 292H1362.5" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none"/>
+<path d="M237.5 292V352" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="60" y="352" width="355" height="124" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="237.5" y="388" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">WHATSAPP</text>
+<rect x="220.5" y="400" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="237.5" y="432" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Messages, voice notes, media</text>
+<text x="237.5" y="460" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Always-on, on my phone</text>
+<path d="M237.5 476V520" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="60" y="520" width="355" height="92" rx="12" fill="#eef2f8" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="237.5" y="556" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">MESSAGING GATEWAY</text>
+<rect x="220.5" y="568" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="237.5" y="600" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Identity checks, chat routing</text>
+<path d="M237.5 612V760" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="159.0" y="659" width="157.0" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="237.5" y="680" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Message / reply</text>
+<rect x="60" y="760" width="355" height="200" rx="12" fill="url(#solid)" stroke="#0F2F5F" stroke-width="1.6" filter="url(#sh)"/>
+<text x="237.5" y="796" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#ffffff">HERMES</text>
+<rect x="220.5" y="808" width="34" height="2" rx="1" fill="#ffffff" fill-opacity="0.72"/>
+<text x="237.5" y="840" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Assistant loop on a server</text>
+<text x="237.5" y="868" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Tools, skills and memory</text>
+<text x="237.5" y="896" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Research, admin, schedules</text>
+<text x="237.5" y="924" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Replies back to WhatsApp</text>
+<path d="M612.5 292V352" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="435" y="352" width="355" height="124" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="612.5" y="388" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">T3 CODE</text>
+<rect x="595.5" y="400" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="612.5" y="432" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Threads, approvals and diffs</text>
+<text x="612.5" y="460" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">One cockpit for every agent</text>
+<path d="M612.5 476V520" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="435" y="520" width="355" height="92" rx="12" fill="#eef2f8" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="612.5" y="556" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">T3 SERVER</text>
+<rect x="595.5" y="568" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="612.5" y="600" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Threads, worktrees, Git</text>
+<path d="M612.5 612V760" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="538.3" y="647" width="148.39999999999998" height="60" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="612.5" y="668" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">ACP or native</text>
+<text x="612.5" y="694" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">agent protocol</text>
+<rect x="435" y="760" width="355" height="200" rx="12" fill="url(#solid)" stroke="#0F2F5F" stroke-width="1.6" filter="url(#sh)"/>
+<text x="612.5" y="796" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#ffffff">CODING AGENTS</text>
+<rect x="595.5" y="808" width="34" height="2" rx="1" fill="#ffffff" fill-opacity="0.72"/>
+<text x="612.5" y="840" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Hermes  ↔  ACP</text>
+<text x="612.5" y="868" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">OMP  ↔  ACP</text>
+<text x="612.5" y="896" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Claude Code  ↔  native SDK</text>
+<text x="612.5" y="924" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Codex  ↔  app-server</text>
+<path d="M987.5 292V352" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="810" y="352" width="355" height="124" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="987.5" y="388" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">WEB PORTALS</text>
+<rect x="970.5" y="400" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="987.5" y="432" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Finance · Health · Rentals</text>
+<text x="987.5" y="460" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Signalroom research</text>
+<path d="M987.5 476V520" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="810" y="520" width="355" height="92" rx="12" fill="#eef2f8" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="987.5" y="556" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">CADDY + SIGN-IN</text>
+<rect x="970.5" y="568" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="987.5" y="600" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">HTTPS, owner-only access</text>
+<path d="M987.5 612V760" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="900.4" y="659" width="174.2" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="987.5" y="680" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Authenticated API</text>
+<rect x="810" y="760" width="355" height="200" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="987.5" y="796" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">DOMAIN DATA</text>
+<rect x="970.5" y="808" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="987.5" y="840" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Postgres: portfolio, health</text>
+<text x="987.5" y="868" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">and property datasets</text>
+<text x="987.5" y="896" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Refreshed by scheduled jobs</text>
+<text x="987.5" y="924" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.50)">Dashboards, not agent chat</text>
+<path d="M1362.5 292V352" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="1185" y="352" width="355" height="124" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1362.5" y="388" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">TERN</text>
+<rect x="1345.5" y="400" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="1362.5" y="432" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Terminal panes and workspaces</text>
+<text x="1362.5" y="460" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Watch and steer live work</text>
+<path d="M1362.5 476V520" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="1185" y="520" width="355" height="92" rx="12" fill="#eef2f8" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1362.5" y="556" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">TERN DAEMON</text>
+<rect x="1345.5" y="568" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="1362.5" y="600" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Owns panes, survives disconnects</text>
+<path d="M1362.5 612V760" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="1271.1" y="659" width="182.79999999999998" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="1362.5" y="680" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">PTY / terminal I/O</text>
+<rect x="1185" y="760" width="355" height="200" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1362.5" y="796" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">RUNNING PROGRAMS</text>
+<rect x="1345.5" y="808" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="1362.5" y="840" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Builds, tests, servers</text>
+<text x="1362.5" y="868" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Agent CLIs in panes</text>
+<text x="1362.5" y="896" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Long jobs stay visible</text>
+<text x="1362.5" y="924" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Not a hop for T3 / ACP</text>
+<path d="M612.5 960V1010H987.5V966" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<rect x="571.0" y="995" width="458.0" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="800" y="1016" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Agents build, test and deploy the portals over SSH</text>
+<rect x="60" y="1070" width="1480" height="84" rx="12" fill="#eef2f8" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="800.0" y="1106" text-anchor="middle" font-size="17" font-weight="750" letter-spacing="1.6" fill="#123A73">EVERY AGENT DRAWS ON THE SAME SHARED LAYER  →  SEE DIAGRAM 02</text>
+<text x="800" y="1134" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Skills, tools, long-term memory and secret vaults: shared foundations, separate sessions and permissions.</text>
+<rect x="60" y="1172" width="1480" height="84" rx="12" fill="#eef2f8" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="800.0" y="1208" text-anchor="middle" font-size="17" font-weight="750" letter-spacing="1.6" fill="#123A73">ONE ALWAYS-ON MAC MINI IS THE WORKSHOP; ONE CLOUD SERVER IS THE SHOWROOM</text>
+<text x="800" y="1236" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Code, worktrees and builds live on the mini. Hermes, the portals and their data run on the server.</text>
+<rect x="740" y="1310" width="120" height="3" rx="1.5" fill="#123A73" fill-opacity="0.78"/>
+<text x="800" y="1340" text-anchor="middle" font-size="15" fill="rgba(11,15,26,0.50)">Logical routes, simplified for sharing.</text>
+</svg>

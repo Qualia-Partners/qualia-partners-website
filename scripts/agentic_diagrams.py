@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Generate the agentic-setup diagrams (SVG, plus PNG for social sharing).
+
+Usage: python3 scripts/agentic_diagrams.py [--png]
+--png renders assets/agentic-*.png with headless Google Chrome (macOS path).
+"""
+import subprocess
+import sys
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+
+# Site palette (style.css :root)
+NAVY, NAVY2, INK = '#123A73', '#0F2F5F', '#0b0f1a'
+TEXT, MUTED, LINE = 'rgba(11,15,26,0.70)', 'rgba(11,15,26,0.50)', 'rgba(18,58,115,0.22)'
+FONT = 'ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Helvetica Neue, sans-serif'
+W = 1600
+XS, CW = [60, 435, 810, 1185], 355
+
+
+def head(h, eyebrow, title, subtitle):
+    return [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h}" width="{W}" height="{h}" font-family="{FONT}">',
+        '<defs>'
+        f'<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="{NAVY}"/></marker>'
+        f'<radialGradient id="glow" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="{NAVY}" stop-opacity="0.12"/><stop offset="1" stop-color="{NAVY}" stop-opacity="0"/></radialGradient>'
+        '<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#f1f3f7"/><stop offset="1" stop-color="#ffffff"/></linearGradient>'
+        f'<linearGradient id="solid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{NAVY}"/><stop offset="1" stop-color="{NAVY2}"/></linearGradient>'
+        '<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="11" flood-color="#0b0f1a" flood-opacity="0.10"/></filter>'
+        '</defs>',
+        f'<rect width="{W}" height="{h}" fill="url(#bg)"/><rect width="{W}" height="{h}" fill="url(#glow)"/>',
+        f'<text x="60" y="58" font-size="15" font-weight="750" letter-spacing="2.2" fill="{NAVY}" fill-opacity="0.75">{escape(eyebrow.upper())}</text>',
+        f'<text x="60" y="104" font-size="40" font-weight="800" letter-spacing="-1.2" fill="{INK}" fill-opacity="0.86">{escape(title)}</text>',
+        f'<text x="60" y="140" font-size="19" fill="{MUTED}">{escape(subtitle)}</text>',
+    ]
+
+
+def box(x, y, w, h, title, lines, kind='white', title_size=18, note_last=False):
+    """kind: solid (navy), white, tint (shared layer), dashed (secrets)."""
+    fill = {'solid': 'url(#solid)', 'white': '#ffffff', 'tint': '#eef2f8', 'dashed': '#ffffff'}[kind]
+    stroke = {'solid': NAVY2, 'dashed': NAVY}.get(kind, LINE)
+    dash = ' stroke-dasharray="7 6"' if kind == 'dashed' else ''
+    tcol, bcol = ('#ffffff', 'rgba(255,255,255,0.86)') if kind == 'solid' else (NAVY, TEXT)
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="1.6"{dash} filter="url(#sh)"/>',
+           f'<text x="{x + w / 2}" y="{y + 36}" text-anchor="middle" font-size="{title_size}" font-weight="750" letter-spacing="1.6" fill="{tcol}">{escape(title.upper())}</text>']
+    if lines:
+        out.append(f'<rect x="{x + w / 2 - 17}" y="{y + 48}" width="34" height="2" rx="1" fill="{tcol}" fill-opacity="0.72"/>')
+    for i, ln in enumerate(lines):
+        col = (MUTED if kind != 'solid' else 'rgba(255,255,255,0.62)') if note_last and i == len(lines) - 1 else bcol
+        out.append(f'<text x="{x + w / 2}" y="{y + 80 + i * 28}" text-anchor="middle" font-size="16.5" fill="{col}">{escape(ln)}</text>')
+    return out
+
+
+def path(d, dashed=False, end=True, start=False):
+    attrs = (' stroke-dasharray="7 6"' if dashed else '') + (' marker-end="url(#arr)"' if end else '') + (' marker-start="url(#arr)"' if start else '')
+    return [f'<path d="{d}" stroke="{NAVY}" stroke-opacity="0.85" stroke-width="2.2" fill="none"{attrs}/>']
+
+
+def label(x, y, *lines, width=None):
+    """Navy label on a white pill so it never sits on a line."""
+    w = width or max(len(t) for t in lines) * 8.6 + 28
+    h = 26 * len(lines) + 8
+    out = [f'<rect x="{x - w / 2}" y="{y - 21}" width="{w}" height="{h}" rx="{min(h / 2, 15)}" fill="#ffffff" stroke="{LINE}"/>']
+    out += [f'<text x="{x}" y="{y + i * 26}" text-anchor="middle" font-size="15.5" font-weight="650" fill="{NAVY}">{escape(t)}</text>' for i, t in enumerate(lines)]
+    return out
+
+
+def banner(y, title, text):
+    return box(60, y, 1480, 84, title, [], 'tint', 17) + [
+        f'<text x="800" y="{y + 64}" text-anchor="middle" font-size="16.5" fill="{TEXT}">{escape(text)}</text>']
+
+
+def footer(y, text):
+    return [f'<rect x="740" y="{y - 30}" width="120" height="3" rx="1.5" fill="{NAVY}" fill-opacity="0.78"/>',
+            f'<text x="800" y="{y}" text-anchor="middle" font-size="15" fill="{MUTED}">{escape(text)}</text>']
+
+
+def diagram1():
+    H = 1400
+    o = head(H, 'Agentic setup · 01', 'How I work with my agents', 'Three surfaces to talk to agents, one where the results live')
+    o += box(610, 170, 380, 86, 'Me', ['Tasks, context, approvals'], 'solid', 22)
+    mid = [x + CW / 2 for x in XS]
+    o += path(f'M800 256V292M{mid[0]} 292H{mid[3]}', end=False)
+    tops = [('WhatsApp', ['Messages, voice notes, media', 'Always-on, on my phone']),
+            ('T3 Code', ['Threads, approvals and diffs', 'One cockpit for every agent']),
+            ('Web portals', ['Finance · Health · Rentals', 'Signalroom research']),
+            ('Tern', ['Terminal panes and workspaces', 'Watch and steer live work'])]
+    mids = [('Messaging gateway', ['Identity checks, chat routing']),
+            ('T3 server', ['Threads, worktrees, Git']),
+            ('Caddy + sign-in', ['HTTPS, owner-only access']),
+            ('Tern daemon', ['Owns panes, survives disconnects'])]
+    hops = [('Message / reply',), ('ACP or native', 'agent protocol'), ('Authenticated API',), ('PTY / terminal I/O',)]
+    bots = [('Hermes', ['Assistant loop on a server', 'Tools, skills and memory', 'Research, admin, schedules', 'Replies back to WhatsApp'], 'solid'),
+            ('Coding agents', ['Hermes  ↔  ACP', 'OMP  ↔  ACP', 'Claude Code  ↔  native SDK', 'Codex  ↔  app-server'], 'solid'),
+            ('Domain data', ['Postgres: portfolio, health', 'and property datasets', 'Refreshed by scheduled jobs', 'Dashboards, not agent chat'], 'white'),
+            ('Running programs', ['Builds, tests, servers', 'Agent CLIs in panes', 'Long jobs stay visible', 'Not a hop for T3 / ACP'], 'white')]
+    for i, x in enumerate(XS):
+        cx = mid[i]
+        o += path(f'M{cx} 292V352')
+        o += box(x, 352, CW, 124, *tops[i])
+        o += path(f'M{cx} 476V520')
+        o += box(x, 520, CW, 92, *mids[i], kind='tint')
+        o += path(f'M{cx} 612V760')
+        o += label(cx, 680 if len(hops[i]) == 1 else 668, *hops[i])
+        t, ls, k = bots[i]
+        o += box(x, 760, CW, 200, t, ls, k, note_last=(i == 2))
+    o += path(f'M{mid[1]} 960V1010H{mid[2]}V966', dashed=True)
+    o += label(800, 1016, 'Agents build, test and deploy the portals over SSH')
+    o += banner(1070, 'Every agent draws on the same shared layer  →  see diagram 02',
+                'Skills, tools, long-term memory and secret vaults: shared foundations, separate sessions and permissions.')
+    o += banner(1172, 'One always-on Mac mini is the workshop; one cloud server is the showroom',
+                'Code, worktrees and builds live on the mini. Hermes, the portals and their data run on the server.')
+    o += footer(1340, 'Logical routes, simplified for sharing.')
+    return '\n'.join(o + ['</svg>'])
+
+
+def diagram2():
+    H = 1500
+    o = head(H, 'Agentic setup · 02', 'Shared capabilities and reuse', 'Different agents reuse the same foundations without becoming the same agent')
+    for x, n in zip(XS, ['Hermes', 'Claude Code', 'Codex', 'OMP (Oh My Pi)']):
+        o += box(x, 176, CW, 128, n, ['Own session, config, permissions', 'Own model subscription'], 'solid')
+        o += path(f'M{x + CW / 2} 304V360')
+    o += box(60, 360, 1480, 88, 'Per-agent integration adapters', [], 'tint')
+    o.append(f'<text x="800" y="428" text-anchor="middle" font-size="16.5" fill="{TEXT}">Skill discovery · MCP clients · plugins and hooks · CLI wrappers</text>')
+    caps = [('Shared skills', ['SKILL.md playbooks + helpers', 'One versioned Git catalogue', 'Installed into every agent', 'Native discovery per agent', 'Procedures, not access'], 'white'),
+            ('Shared tools', ['MCP servers + CLI tools', 'Browser, GitHub, databases', 'Correspondence archive', 'Portal deploy lanes', 'Enabled per agent'], 'white'),
+            ('Hindsight memory', ['Long-term, cross-session', 'Shared engineering bank', 'Recall · reflect · retain', 'Curated project pages', 'Personal bank kept apart'], 'white'),
+            ('1Password vaults', ['One vault per agent', '+ a shared operator vault', 'Caller identity, not shared', 'Injected at run time', 'No blanket key access'], 'dashed')]
+    links = [('Load know-how', 'up'), ('Calls ↔ results', 'both'), ('Recall / retain', 'both'), ('Scoped injection', 'up')]
+    for x, (t, ls, k), (lt, d) in zip(XS, caps, links):
+        cx = x + CW / 2
+        o += path(f'M{cx} 568V454' if d == 'up' else f'M{cx} 454V562', dashed=(k == 'dashed'), start=(d == 'both'))
+        o += label(cx, 517, lt)
+        o += box(x, 568, CW, 220, t, ls, k, note_last=True)
+    o += path('M560 788V868H400V960')
+    o += label(250, 880, 'Direct execution / SSH')
+    o += path('M660 788V840H1200V960')
+    o += label(1370, 880, 'Commands ↔ output')
+    o += box(60, 960, 680, 200, 'Project workspace (Mac mini)', ['Files · Git repos and worktrees · tests', 'One staging checkout, one shared build', 'OS and repo permissions still apply', 'Shared files ≠ safe concurrent edits'])
+    o += path('M748 1060H852', start=True)
+    o.append(f'<text x="800" y="1046" text-anchor="middle" font-size="14" fill="{MUTED}">same host</text>')
+    o += box(860, 960, 680, 200, 'Tern execution workbench', ['Persistent terminal panes', 'Long builds, tests and servers stay visible', 'Delegated workers run here', 'Also a user surface (see 01)'])
+    o.append(f'<text x="800" y="1242" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-0.4" fill="{INK}" fill-opacity="0.84">Skills tell agents how. Tools do. Hindsight remembers. 1Password holds the keys.</text>')
+    for i, t in enumerate(["Sharing a skill, tool or memory bank never extends one agent's permissions to another.",
+                           "Model subscriptions stay in each agent's own login; memory is recall, not live chat sync."]):
+        o.append(f'<text x="800" y="{1286 + i * 32}" text-anchor="middle" font-size="17.5" fill="{MUTED}">{escape(t)}</text>')
+    o += path('M520 1386H580')
+    o.append(f'<text x="594" y="1392" font-size="16" fill="{TEXT}">Calls and data</text>')
+    o += path('M860 1386H920', dashed=True)
+    o.append(f'<text x="934" y="1392" font-size="16" fill="{TEXT}">Secret injection</text>')
+    o += footer(1458, 'Logical reuse map. Availability depends on host, installed adapters, memory bank and vault scope.')
+    return '\n'.join(o + ['</svg>'])
+
+
+def main():
+    out = {'agentic-01-surfaces': (diagram1(), 1400), 'agentic-02-shared': (diagram2(), 1500)}
+    for name, (svg, _) in out.items():
+        (ROOT / 'assets' / f'{name}.svg').write_text(svg + '\n')
+    if '--png' in sys.argv:
+        for name, (_, h) in out.items():
+            subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+                            f'--window-size={W},{h}', f'--screenshot={ROOT / "assets" / f"{name}.png"}',
+                            (ROOT / 'assets' / f'{name}.svg').as_uri()], check=True, capture_output=True)
+
+
+if __name__ == '__main__':
+    main()
