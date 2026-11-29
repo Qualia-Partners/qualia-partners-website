@@ -72,6 +72,16 @@ def banner(y, title, text):
         f'<text x="800" y="{y + 64}" text-anchor="middle" font-size="16.5" fill="{TEXT}">{escape(text)}</text>']
 
 
+def group(y, title, items, h=248):
+    """One concern as a container: a titled tint box holding one white box per part."""
+    pad, gap = 24, 16
+    w = (1480 - 2 * pad - (len(items) - 1) * gap) / len(items)
+    out = box(60, y, 1480, h, title, [], 'tint')
+    for i, (t, lines) in enumerate(items):
+        out += box(60 + pad + i * (w + gap), y + 62, w, h - 62 - pad, t, lines, title_size=16)
+    return out
+
+
 def footer(y, text):
     return [f'<rect x="740" y="{y - 30}" width="120" height="3" rx="1.5" fill="{NAVY}" fill-opacity="0.78"/>',
             f'<text x="800" y="{y}" text-anchor="middle" font-size="15" fill="{MUTED}">{escape(text)}</text>']
@@ -119,7 +129,7 @@ def diagram1():
 
 
 def diagram2():
-    H = 1740
+    H = 1850
     o = head(H, 'Agentic setup · 02', 'Shared capabilities and reuse', 'Different agents reuse the same foundations without becoming the same agent')
     for x, n in zip(XS, ['Hermes', 'Claude Code', 'Codex', 'OMP (Oh My Pi)']):
         o += box(x, 176, CW, 128, n, ['Own session, config, permissions', 'Own model subscription'], 'solid')
@@ -141,27 +151,27 @@ def diagram2():
         o += box(x, 568, cw5, 220, t, ls, k, note_last=True)
     o += path('M500 788V960')
     o += label(500, 880, 'Edit files · run commands')
-    o += box(60, 960, 1480, 200, 'Mac mini workshop', [
-        'Files: Git repos and worktrees, with one staging checkout and one shared build per project',
-        'Terminals: Tern keeps long builds, tests and delegated workers running where I can watch them',
-        'Same machine. The files are what gets changed; the terminals are where the work runs',
-        'OS and repo permissions still apply. Shared files ≠ safe concurrent edits'])
-    o += path('M800 1160V1220')
-    o += label(800, 1192, 'Committed code goes to test and release')
-    o += box(60, 1220, 1480, 190, 'Test, build and release pipeline', [
-        'Test queue sends jobs for a frozen commit to AWS servers that start on demand and stop when idle',
-        'Nightly and release test runs gate every release; failures block it until fixed',
-        'GitHub CI builds each platform; new dev builds install on my laptop within minutes to play-test',
-        'Portals deploy from reviewed commits, are checked live and keep the old version ready to roll back'], 'tint')
-    o.append(f'<text x="800" y="1482" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-0.4" fill="{INK}" fill-opacity="0.84">Skills tell agents how. Tools do. Neon holds the record. Hindsight remembers. 1Password holds the keys.</text>')
+    o += group(960, 'Mac mini workshop', [
+        ('Files', ['Git repos and worktrees', 'One staging checkout per project', 'One shared build per project']),
+        ('Terminals (Tern)', ['Long builds, tests and servers', 'Delegated workers in panes', 'Visible, and I can step in']),
+        ('Coordination', ['Agents claim the files they touch', 'Take turns on Git and builds', 'Leave each other notes']),
+        ('Guard rails', ['OS and repo permissions apply', 'New behaviour ships switched off', 'Shared files ≠ safe concurrent edits'])])
+    o += path('M800 1208V1272')
+    o += label(800, 1244, 'Committed code goes to test and release')
+    o += group(1272, 'Test, build and release pipeline', [
+        ('Test queue', ['Jobs run against a frozen commit', 'AWS servers start on demand', 'and stop when idle']),
+        ('Release gates', ['Nightly and release test runs', 'Must pass before anything ships', 'Failures block until fixed']),
+        ('Game builds', ['GitHub CI builds each platform', 'Dev builds reach my laptop', 'in minutes, to play-test']),
+        ('Portal deploys', ['From reviewed commits', 'Checked live after deploy', 'Old version kept for rollback'])])
+    o.append(f'<text x="800" y="1592" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-0.4" fill="{INK}" fill-opacity="0.84">Skills tell agents how. Tools do. Neon holds the record. Hindsight remembers. 1Password holds the keys.</text>')
     for i, t in enumerate(["Sharing a skill, tool or memory bank never extends one agent's permissions to another.",
                            "Model subscriptions stay in each agent's own login; memory is recall, not live chat sync."]):
-        o.append(f'<text x="800" y="{1526 + i * 32}" text-anchor="middle" font-size="17.5" fill="{MUTED}">{escape(t)}</text>')
-    o += path('M520 1626H580')
-    o.append(f'<text x="594" y="1632" font-size="16" fill="{TEXT}">Calls and data</text>')
-    o += path('M860 1626H920', dashed=True)
-    o.append(f'<text x="934" y="1632" font-size="16" fill="{TEXT}">Secret injection</text>')
-    o += footer(1698, 'Logical reuse map. Availability depends on host, installed adapters, memory bank and vault scope.')
+        o.append(f'<text x="800" y="{1636 + i * 32}" text-anchor="middle" font-size="17.5" fill="{MUTED}">{escape(t)}</text>')
+    o += path('M520 1736H580')
+    o.append(f'<text x="594" y="1742" font-size="16" fill="{TEXT}">Calls and data</text>')
+    o += path('M860 1736H920', dashed=True)
+    o.append(f'<text x="934" y="1742" font-size="16" fill="{TEXT}">Secret injection</text>')
+    o += footer(1808, 'Logical reuse map. Availability depends on host, installed adapters, memory bank and vault scope.')
     return '\n'.join(o + ['</svg>'])
 
 
@@ -198,7 +208,7 @@ def diagram3():
 
 
 def main():
-    out = {'agentic-01-surfaces': (diagram1(), 1460), 'agentic-02-shared': (diagram2(), 1740),
+    out = {'agentic-01-surfaces': (diagram1(), 1460), 'agentic-02-shared': (diagram2(), 1850),
            'agentic-03-sessions': (diagram3(), 1260)}
     for name, (svg, _) in out.items():
         (ROOT / 'assets' / f'{name}.svg').write_text(svg + '\n')
