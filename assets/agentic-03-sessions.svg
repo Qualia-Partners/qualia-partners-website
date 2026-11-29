@@ -3,88 +3,71 @@
 <rect width="1600" height="1260" fill="url(#bg)"/><rect width="1600" height="1260" fill="url(#glow)"/>
 <text x="60" y="58" font-size="15" font-weight="750" letter-spacing="2.2" fill="#123A73" fill-opacity="0.75">AGENTIC SETUP · 03</text>
 <text x="60" y="104" font-size="40" font-weight="800" letter-spacing="-1.2" fill="#0b0f1a" fill-opacity="0.86">How I run the work</text>
-<text x="60" y="140" font-size="19" fill="rgba(11,15,26,0.50)">One long-running session per workstream. Subagents do the work underneath.</text>
+<text x="60" y="140" font-size="19" fill="rgba(11,15,26,0.50)">One long-running session per big workstream. Subagents do the work underneath.</text>
 <rect x="610" y="170" width="380" height="86" rx="12" fill="url(#solid)" stroke="#0F2F5F" stroke-width="1.6" filter="url(#sh)"/>
 <text x="800.0" y="206" text-anchor="middle" font-size="22" font-weight="750" letter-spacing="1.6" fill="#ffffff">ME</text>
 <rect x="783.0" y="218" width="34" height="2" rx="1" fill="#ffffff" fill-opacity="0.72"/>
 <text x="800.0" y="250" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Goals, decisions, play-testing</text>
-<path d="M800 256V292M237.5 292H1362.5" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none"/>
-<path d="M237.5 292V350" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<rect x="60" y="350" width="355" height="124" rx="12" fill="url(#solid)" stroke="#0F2F5F" stroke-width="1.6" filter="url(#sh)"/>
-<text x="237.5" y="386" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#ffffff">DUNECITY SESSION</text>
-<rect x="220.5" y="398" width="34" height="2" rx="1" fill="#ffffff" fill-opacity="0.72"/>
-<text x="237.5" y="430" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Game development</text>
-<text x="237.5" y="458" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Weeks of history and plans</text>
-<path d="M237.5 474V560" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<rect x="150.4" y="501" width="174.2" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
-<text x="237.5" y="522" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Spawns and steers</text>
-<rect x="60" y="560" width="355" height="190" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
-<text x="237.5" y="596" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">SUBAGENTS</text>
-<rect x="220.5" y="608" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
-<text x="237.5" y="640" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Integrator lands changes</text>
-<text x="237.5" y="668" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Feature workers in parallel</text>
-<text x="237.5" y="696" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Reviewers check the work</text>
-<text x="237.5" y="724" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Test runs on a cloud queue</text>
-<path d="M237.5 750V812" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<path d="M612.5 292V350" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<rect x="435" y="350" width="355" height="124" rx="12" fill="url(#solid)" stroke="#0F2F5F" stroke-width="1.6" filter="url(#sh)"/>
-<text x="612.5" y="386" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#ffffff">WEB PORTALS SESSION</text>
-<rect x="595.5" y="398" width="34" height="2" rx="1" fill="#ffffff" fill-opacity="0.72"/>
-<text x="612.5" y="430" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Finance, Health, Rentals</text>
-<text x="612.5" y="458" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Builds and runs the dashboards</text>
-<path d="M612.5 474V560" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<rect x="525.4" y="501" width="174.2" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
-<text x="612.5" y="522" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Spawns and steers</text>
-<rect x="435" y="560" width="355" height="190" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
-<text x="612.5" y="596" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">SUBAGENTS</text>
-<rect x="595.5" y="608" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
-<text x="612.5" y="640" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">One builder per portal</text>
-<text x="612.5" y="668" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Reviewer for each change</text>
-<text x="612.5" y="696" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Deploys, then verifies live</text>
-<text x="612.5" y="724" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Rolls back if it breaks</text>
-<path d="M612.5 750V812" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<path d="M987.5 292V350" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<rect x="810" y="350" width="355" height="124" rx="12" fill="url(#solid)" stroke="#0F2F5F" stroke-width="1.6" filter="url(#sh)"/>
-<text x="987.5" y="386" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#ffffff">INFRASTRUCTURE SESSION</text>
-<rect x="970.5" y="398" width="34" height="2" rx="1" fill="#ffffff" fill-opacity="0.72"/>
-<text x="987.5" y="430" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Hermes, memory, skills</text>
-<text x="987.5" y="458" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Keeps the fleet healthy</text>
-<path d="M987.5 474V560" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<rect x="900.4" y="501" width="174.2" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
-<text x="987.5" y="522" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Spawns and steers</text>
-<rect x="810" y="560" width="355" height="190" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
-<text x="987.5" y="596" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">SUBAGENTS</text>
-<rect x="970.5" y="608" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
-<text x="987.5" y="640" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Scouts research problems</text>
-<text x="987.5" y="668" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Workers fix and test</text>
-<text x="987.5" y="696" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Reviewer before rollout</text>
-<text x="987.5" y="724" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Deploys to every host</text>
-<path d="M987.5 750V812" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<path d="M1362.5 292V350" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<rect x="1185" y="350" width="355" height="124" rx="12" fill="url(#solid)" stroke="#0F2F5F" stroke-width="1.6" filter="url(#sh)"/>
-<text x="1362.5" y="386" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#ffffff">PEOPLING BOOK SESSION</text>
-<rect x="1345.5" y="398" width="34" height="2" rx="1" fill="#ffffff" fill-opacity="0.72"/>
-<text x="1362.5" y="430" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Research and chapters</text>
-<text x="1362.5" y="458" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Written in my voice</text>
-<path d="M1362.5 474V560" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
-<rect x="1275.4" y="501" width="174.2" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
-<text x="1362.5" y="522" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Spawns and steers</text>
-<rect x="1185" y="560" width="355" height="190" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
-<text x="1362.5" y="596" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">SUBAGENTS</text>
-<rect x="1345.5" y="608" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
-<text x="1362.5" y="640" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Researchers find sources</text>
-<text x="1362.5" y="668" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Drafter writes sections</text>
-<text x="1362.5" y="696" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Editor does the cold read</text>
-<text x="1362.5" y="724" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Quotes checked at source</text>
-<path d="M1362.5 750V812" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<path d="M800 256V292M301.33333333333337 292H1298.6666666666667" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none"/>
+<path d="M301.33333333333337 292V350" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="60.0" y="350" width="482.6666666666667" height="124" rx="12" fill="url(#solid)" stroke="#0F2F5F" stroke-width="1.6" filter="url(#sh)"/>
+<text x="301.33333333333337" y="386" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#ffffff">DUNECITY SESSION</text>
+<rect x="284.33333333333337" y="398" width="34" height="2" rx="1" fill="#ffffff" fill-opacity="0.72"/>
+<text x="301.33333333333337" y="430" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Game development, run by OMP</text>
+<text x="301.33333333333337" y="458" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Weeks of history and plans</text>
+<path d="M301.33333333333337 474V560" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="214.23333333333338" y="501" width="174.2" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="301.33333333333337" y="522" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Spawns and steers</text>
+<rect x="60.0" y="560" width="482.6666666666667" height="190" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="301.33333333333337" y="596" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">SUBAGENTS</text>
+<rect x="284.33333333333337" y="608" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="301.33333333333337" y="640" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Integrator lands changes</text>
+<text x="301.33333333333337" y="668" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Feature workers in parallel</text>
+<text x="301.33333333333337" y="696" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Reviewers check the work</text>
+<text x="301.33333333333337" y="724" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Tests run on AWS on demand</text>
+<path d="M301.33333333333337 750V812" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<path d="M800.0000000000001 292V350" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="558.6666666666667" y="350" width="482.6666666666667" height="124" rx="12" fill="url(#solid)" stroke="#0F2F5F" stroke-width="1.6" filter="url(#sh)"/>
+<text x="800.0000000000001" y="386" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#ffffff">AGENT OPS SESSION</text>
+<rect x="783.0000000000001" y="398" width="34" height="2" rx="1" fill="#ffffff" fill-opacity="0.72"/>
+<text x="800.0000000000001" y="430" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">Hermes, memory, skills and tooling</text>
+<text x="800.0000000000001" y="458" text-anchor="middle" font-size="16.5" fill="rgba(255,255,255,0.86)">A standing improvement loop</text>
+<path d="M800.0000000000001 474V560" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="712.9000000000001" y="501" width="174.2" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="800.0000000000001" y="522" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Spawns and steers</text>
+<rect x="558.6666666666667" y="560" width="482.6666666666667" height="190" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="800.0000000000001" y="596" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">SUBAGENTS</text>
+<rect x="783.0000000000001" y="608" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="800.0000000000001" y="640" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Finds what slows the agents down</text>
+<text x="800.0000000000001" y="668" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Workers fix one bounded problem each</text>
+<text x="800.0000000000001" y="696" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Parent checks the evidence first</text>
+<text x="800.0000000000001" y="724" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Then rolls out the fix</text>
+<path d="M800.0000000000001 750V812" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<path d="M1298.6666666666667 292V350" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="1057.3333333333335" y="350" width="482.6666666666667" height="124" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1298.6666666666667" y="386" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">SHORT THREADS</text>
+<rect x="1281.6666666666667" y="398" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="1298.6666666666667" y="430" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Portal changes, research, this page</text>
+<text x="1298.6666666666667" y="458" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Opened for a job, closed when done</text>
+<path d="M1298.6666666666667 474V560" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
+<rect x="1228.7666666666667" y="501" width="139.8" height="34" rx="15" fill="#ffffff" stroke="rgba(18,58,115,0.22)"/>
+<text x="1298.6666666666667" y="522" text-anchor="middle" font-size="15.5" font-weight="650" fill="#123A73">Does the work</text>
+<rect x="1057.3333333333335" y="560" width="482.6666666666667" height="190" rx="12" fill="#ffffff" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
+<text x="1298.6666666666667" y="596" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">ONE AGENT, SOMETIMES MORE</text>
+<rect x="1281.6666666666667" y="608" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
+<text x="1298.6666666666667" y="640" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Usually one agent does the job</text>
+<text x="1298.6666666666667" y="668" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">It can hand a task to another agent</text>
+<text x="1298.6666666666667" y="696" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Or message another session</text>
+<text x="1298.6666666666667" y="724" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Same shared layer underneath</text>
+<path d="M1298.6666666666667 750V812" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)"/>
 <rect x="60" y="812" width="1480" height="84" rx="12" fill="#eef2f8" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
 <text x="800.0" y="848" text-anchor="middle" font-size="17" font-weight="750" letter-spacing="1.6" fill="#123A73">SHARED WORKSPACE ON THE MAC MINI</text>
 <text x="800" y="876" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">One checkout and one build per project. Agents claim the files they touch, take turns on Git and builds, and leave notes for each other.</text>
 <rect x="60" y="916" width="1480" height="84" rx="12" fill="#eef2f8" stroke="rgba(18,58,115,0.22)" stroke-width="1.6" filter="url(#sh)"/>
 <text x="800.0" y="952" text-anchor="middle" font-size="17" font-weight="750" letter-spacing="1.6" fill="#123A73">VISIBLE IN TERN, REPORTED IN ONE PLACE</text>
-<text x="800" y="980" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Long jobs run in terminal panes I can watch or step into. Each session keeps one status record of what is done and what is waiting.</text>
+<text x="800" y="980" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Long jobs run in terminal panes I can watch or step into. The DuneCity session keeps one status record of what is done and what is waiting.</text>
 <text x="800" y="1090" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-0.4" fill="#0b0f1a" fill-opacity="0.84">The session holds the context. Subagents hold the work.</text>
-<text x="800" y="1132" text-anchor="middle" font-size="17.5" fill="rgba(11,15,26,0.50)">I talk to one session per workstream. It plans, dispatches and tells me what changed; it doesn't get lost in the detail.</text>
+<text x="800" y="1132" text-anchor="middle" font-size="17.5" fill="rgba(11,15,26,0.50)">A long-running session plans, dispatches and tells me what changed; it doesn't get lost in the detail.</text>
 <rect x="740" y="1190" width="120" height="3" rx="1.5" fill="#123A73" fill-opacity="0.78"/>
-<text x="800" y="1220" text-anchor="middle" font-size="15" fill="rgba(11,15,26,0.50)">Simplified. The same pattern works in T3, a terminal or WhatsApp.</text>
+<text x="800" y="1220" text-anchor="middle" font-size="15" fill="rgba(11,15,26,0.50)">Simplified. Session names are today&#x27;s; they change as the work does.</text>
 </svg>

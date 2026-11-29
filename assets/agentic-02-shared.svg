@@ -39,7 +39,7 @@
 <rect x="184.6" y="616" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
 <text x="201.6" y="648" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">SKILL.md playbooks + helpers</text>
 <text x="201.6" y="676" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">One versioned Git library</text>
-<text x="201.6" y="704" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Installed into every agent</text>
+<text x="201.6" y="704" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Installed per agent profile</text>
 <text x="201.6" y="732" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Includes how to write</text>
 <text x="201.6" y="760" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.50)">Procedures, not access</text>
 <path d="M500.79999999999995 454V562" stroke="#123A73" stroke-opacity="0.85" stroke-width="2.2" fill="none" marker-end="url(#arr)" marker-start="url(#arr)"/>
@@ -82,7 +82,7 @@
 <text x="1398.3999999999999" y="604" text-anchor="middle" font-size="18" font-weight="750" letter-spacing="1.6" fill="#123A73">1PASSWORD VAULTS</text>
 <rect x="1381.3999999999999" y="616" width="34" height="2" rx="1" fill="#123A73" fill-opacity="0.72"/>
 <text x="1398.3999999999999" y="648" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">One vault per agent</text>
-<text x="1398.3999999999999" y="676" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">+ a shared operator vault</text>
+<text x="1398.3999999999999" y="676" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">+ one shared by coding agents</text>
 <text x="1398.3999999999999" y="704" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Caller identity, not shared</text>
 <text x="1398.3999999999999" y="732" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Injected at run time</text>
 <text x="1398.3999999999999" y="760" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.50)">No blanket key access</text>
@@ -118,7 +118,7 @@
 <text x="800.0" y="1300" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Test queue sends jobs for a frozen commit to AWS servers that start on demand and stop when idle</text>
 <text x="800.0" y="1328" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Nightly and release test runs gate every release; failures block it until fixed</text>
 <text x="800.0" y="1356" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">GitHub CI builds each platform; new dev builds install on my laptop within minutes to play-test</text>
-<text x="800.0" y="1384" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Portals deploy from reviewed commits, check themselves live and roll back on failure</text>
+<text x="800.0" y="1384" text-anchor="middle" font-size="16.5" fill="rgba(11,15,26,0.70)">Portals deploy from reviewed commits, are checked live and keep the old version ready to roll back</text>
 <text x="800" y="1482" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-0.4" fill="#0b0f1a" fill-opacity="0.84">Skills tell agents how. Tools do. Neon holds the record. Hindsight remembers. 1Password holds the keys.</text>
 <text x="800" y="1526" text-anchor="middle" font-size="17.5" fill="rgba(11,15,26,0.50)">Sharing a skill, tool or memory bank never extends one agent&#x27;s permissions to another.</text>
 <text x="800" y="1558" text-anchor="middle" font-size="17.5" fill="rgba(11,15,26,0.50)">Model subscriptions stay in each agent&#x27;s own login; memory is recall, not live chat sync.</text>

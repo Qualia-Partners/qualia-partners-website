@@ -94,7 +94,7 @@ def diagram1():
     hops = [('Message / reply',), ('ACP or native', 'agent protocol'), ('Authenticated API',), ('PTY / terminal I/O',)]
     bots = [('Hermes', ['Assistant loop on a server', 'Tools, skills and memory', 'Research, admin, schedules', 'Replies back to WhatsApp'], 'solid'),
             ('Agents in T3', ['Hermes  ↔  ACP', 'OMP  ↔  ACP', 'Claude Code  ↔  native SDK', 'Codex  ↔  app-server'], 'solid'),
-            ('Domain data', ['Postgres: portfolio, health', 'messages and property data', 'Refreshed by scheduled jobs', 'Read by Hermes and the portals'], 'white'),
+            ('Domain data', ['Portfolio, health, messages', 'and property data', 'Mostly in Neon Postgres', 'Read by Hermes and the portals'], 'white'),
             ('Running programs', ['Builds, tests, servers', 'Agent CLIs in panes', 'Long jobs stay visible', 'Not a hop for T3 / ACP'], 'white')]
     for i, x in enumerate(XS):
         cx = mid[i]
@@ -113,7 +113,7 @@ def diagram1():
     o += banner(1130, 'Every agent draws on the same shared layer  →  see diagram 02',
                 'Skills, tools, long-term memory and secret vaults: shared foundations, separate sessions and permissions.')
     o += banner(1232, 'One always-on Mac mini is the workshop; one cloud server is the showroom',
-                'Code, worktrees and builds live on the mini. Hermes, the portals and their data run on the server.')
+                'Code, worktrees and builds live on the mini. Hermes and the portals run on the server. Most data sits in Neon.')
     o += footer(1400, 'Logical routes, simplified for sharing.')
     return '\n'.join(o + ['</svg>'])
 
@@ -126,11 +126,11 @@ def diagram2():
         o += path(f'M{x + CW / 2} 304V360')
     o += box(60, 360, 1480, 88, 'Per-agent integration adapters', [], 'tint')
     o.append(f'<text x="800" y="428" text-anchor="middle" font-size="16.5" fill="{TEXT}">Skill discovery · MCP clients · plugins and hooks · CLI wrappers</text>')
-    caps = [('Shared skills', ['SKILL.md playbooks + helpers', 'One versioned Git library', 'Installed into every agent', 'Includes how to write', 'Procedures, not access'], 'white'),
+    caps = [('Shared skills', ['SKILL.md playbooks + helpers', 'One versioned Git library', 'Installed per agent profile', 'Includes how to write', 'Procedures, not access'], 'white'),
             ('Shared tools', ['MCP servers + CLI tools', 'Browser, GitHub, databases', 'Message archive search', 'Portal deploy lanes', 'Enabled per agent'], 'white'),
             ('Data store (Neon)', ['Postgres in the cloud', 'WhatsApp, email, SMS, Discord', 'People and projects index', 'Portfolio and health data', 'Separate schemas and roles'], 'white'),
             ('Hindsight memory', ['Long-term, cross-session', 'Shared engineering bank', 'Recall · reflect · retain', 'Also stored in Neon', 'Personal bank kept apart'], 'white'),
-            ('1Password vaults', ['One vault per agent', '+ a shared operator vault', 'Caller identity, not shared', 'Injected at run time', 'No blanket key access'], 'dashed')]
+            ('1Password vaults', ['One vault per agent', '+ one shared by coding agents', 'Caller identity, not shared', 'Injected at run time', 'No blanket key access'], 'dashed')]
     links = [('Load know-how', 'up'), ('Calls ↔ results', 'both'), ('Query / search', 'both'), ('Recall / retain', 'both'), ('Scoped injection', 'up')]
     cw5 = (1480 - 4 * 16) / 5
     for i, ((t, ls, k), (lt, d)) in enumerate(zip(caps, links)):
@@ -154,7 +154,7 @@ def diagram2():
         'Test queue sends jobs for a frozen commit to AWS servers that start on demand and stop when idle',
         'Nightly and release test runs gate every release; failures block it until fixed',
         'GitHub CI builds each platform; new dev builds install on my laptop within minutes to play-test',
-        'Portals deploy from reviewed commits, check themselves live and roll back on failure'], 'tint')
+        'Portals deploy from reviewed commits, are checked live and keep the old version ready to roll back'], 'tint')
     o.append(f'<text x="800" y="1482" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-0.4" fill="{INK}" fill-opacity="0.84">Skills tell agents how. Tools do. Neon holds the record. Hindsight remembers. 1Password holds the keys.</text>')
     for i, t in enumerate(["Sharing a skill, tool or memory bank never extends one agent's permissions to another.",
                            "Model subscriptions stay in each agent's own login; memory is recall, not live chat sync."]):
@@ -169,33 +169,33 @@ def diagram2():
 
 def diagram3():
     H = 1260
-    o = head(H, 'Agentic setup · 03', 'How I run the work', 'One long-running session per workstream. Subagents do the work underneath.')
+    o = head(H, 'Agentic setup · 03', 'How I run the work', 'One long-running session per big workstream. Subagents do the work underneath.')
     o += box(610, 170, 380, 86, 'Me', ['Goals, decisions, play-testing'], 'solid', 22)
-    mid = [x + CW / 2 for x in XS]
-    o += path(f'M800 256V292M{mid[0]} 292H{mid[3]}', end=False)
-    sessions = [('DuneCity', ['Game development', 'Weeks of history and plans']),
-                ('Web portals', ['Finance, Health, Rentals', 'Builds and runs the dashboards']),
-                ('Infrastructure', ['Hermes, memory, skills', 'Keeps the fleet healthy']),
-                ('Peopling book', ['Research and chapters', 'Written in my voice'])]
-    subs = [['Integrator lands changes', 'Feature workers in parallel', 'Reviewers check the work', 'Test runs on a cloud queue'],
-            ['One builder per portal', 'Reviewer for each change', 'Deploys, then verifies live', 'Rolls back if it breaks'],
-            ['Scouts research problems', 'Workers fix and test', 'Reviewer before rollout', 'Deploys to every host'],
-            ['Researchers find sources', 'Drafter writes sections', 'Editor does the cold read', 'Quotes checked at source']]
-    for i, x in enumerate(XS):
+    cw3 = (1480 - 2 * 16) / 3
+    xs3 = [60 + i * (cw3 + 16) for i in range(3)]
+    mid = [x + cw3 / 2 for x in xs3]
+    o += path(f'M800 256V292M{mid[0]} 292H{mid[2]}', end=False)
+    sessions = [('DuneCity session', ['Game development, run by OMP', 'Weeks of history and plans']),
+                ('Agent ops session', ['Hermes, memory, skills and tooling', 'A standing improvement loop']),
+                ('Short threads', ['Portal changes, research, this page', 'Opened for a job, closed when done'])]
+    subs = [('Subagents', ['Integrator lands changes', 'Feature workers in parallel', 'Reviewers check the work', 'Tests run on AWS on demand']),
+            ('Subagents', ['Finds what slows the agents down', 'Workers fix one bounded problem each', 'Parent checks the evidence first', 'Then rolls out the fix']),
+            ('One agent, sometimes more', ['Usually one agent does the job', 'It can hand a task to another agent', 'Or message another session', 'Same shared layer underneath'])]
+    for i, x in enumerate(xs3):
         cx = mid[i]
         o += path(f'M{cx} 292V350')
-        o += box(x, 350, CW, 124, sessions[i][0] + ' session', sessions[i][1], 'solid')
+        o += box(x, 350, cw3, 124, *sessions[i], 'solid' if i < 2 else 'white')
         o += path(f'M{cx} 474V560')
-        o += label(cx, 522, 'Spawns and steers')
-        o += box(x, 560, CW, 190, 'Subagents', subs[i])
+        o += label(cx, 522, 'Spawns and steers' if i < 2 else 'Does the work')
+        o += box(x, 560, cw3, 190, *subs[i])
         o += path(f'M{cx} 750V812')
     o += banner(812, 'Shared workspace on the Mac mini',
                 'One checkout and one build per project. Agents claim the files they touch, take turns on Git and builds, and leave notes for each other.')
     o += banner(916, 'Visible in Tern, reported in one place',
-                'Long jobs run in terminal panes I can watch or step into. Each session keeps one status record of what is done and what is waiting.')
+                'Long jobs run in terminal panes I can watch or step into. The DuneCity session keeps one status record of what is done and what is waiting.')
     o.append(f'<text x="800" y="1090" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="-0.4" fill="{INK}" fill-opacity="0.84">The session holds the context. Subagents hold the work.</text>')
-    o.append(f'<text x="800" y="1132" text-anchor="middle" font-size="17.5" fill="{MUTED}">I talk to one session per workstream. It plans, dispatches and tells me what changed; it doesn\'t get lost in the detail.</text>')
-    o += footer(1220, 'Simplified. The same pattern works in T3, a terminal or WhatsApp.')
+    o.append(f'<text x="800" y="1132" text-anchor="middle" font-size="17.5" fill="{MUTED}">A long-running session plans, dispatches and tells me what changed; it doesn\'t get lost in the detail.</text>')
+    o += footer(1220, 'Simplified. Session names are today\'s; they change as the work does.')
     return '\n'.join(o + ['</svg>'])
 
 
