@@ -18,11 +18,11 @@ Use a new output directory for each build. The builder copies only explicit
 public files and assets, then validates local links. Source files, Git metadata
 and build tools are excluded from the deployment artifact.
 
-## Agentic setup diagrams
+## Agentic AI has moved
 
-`agentic.html` embeds `assets/agentic-*.svg`; the PNG copies are for social
-sharing. Edit `scripts/agentic_diagrams.py`, not the generated files, then run
-`python3 scripts/agentic_diagrams.py --png` (needs Google Chrome on macOS).
+The article and diagrams now live at https://agentic.vanderwel.au/.
+The old `/agentic.html` link redirects there, preserving query strings and
+anchors when JavaScript is available.
 
 ## Peopling has moved
 
@@ -35,7 +35,7 @@ anchors; a meta refresh and visible link provide fallbacks without JavaScript.
 ## Analytics
 
 The site-specific installation snippet is in `scripts/plausible.html`. The build
-injects it once into each Qualia page, excluding the book redirect. Without a
+injects it once into each Qualia page, excluding redirects. Without a
 configured snippet, analytics stays disabled. Never put an API key here.
 
 `analytics.js` tracks `Contact click` for mail and phone links. The supplied

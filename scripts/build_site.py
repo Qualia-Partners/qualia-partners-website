@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage the Qualia website and the old book URL redirect."""
+"""Stage the Qualia website and redirects for pages that have moved."""
 import argparse
 from pathlib import Path
 import shutil
@@ -44,29 +44,31 @@ def validate(output):
     print(f'Validated {len(pages)} pages and all local links')
 
 
+def redirect(path, title, host):
+    path.write_text(f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} has moved</title>
+<link rel="canonical" href="https://{host}/">
+<script>location.replace("https://{host}/" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=https://{host}/">
+</head>
+<body><p>{title} has moved to <a href="https://{host}/">{host}</a>.</p></body>
+</html>
+''')
+
+
 def build(output):
     output = output.resolve()
     # Refuse to mix generated output with sources or a previous build.
     output.mkdir(parents=True, exist_ok=False)
     # Explicit public site files only: never publish Git data, build tools or working notes.
-    for name in ('index.html', 'people.html', 'case-studies.html', 'agentic.html', 'style.css', 'script.js', 'CNAME'):
+    for name in ('index.html', 'people.html', 'case-studies.html', 'style.css', 'script.js', 'CNAME'):
         shutil.copy2(ROOT / name, output / name)
     shutil.copytree(ROOT / 'assets', output / 'assets')
-    (output / 'peopling').mkdir()
-    (output / 'peopling/index.html').write_text('''<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Peopling has moved</title>
-<link rel="canonical" href="https://peopling.vanderwel.au/">
-<script>location.replace("https://peopling.vanderwel.au/" + location.search + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=https://peopling.vanderwel.au/">
-</head>
-<body><p>Peopling has moved to <a href="https://peopling.vanderwel.au/">peopling.vanderwel.au</a>.</p></body>
-</html>
-''')
-    # Analytics belongs only to the Qualia pages, not the book redirect.
+    # Inject analytics before writing redirects so only Qualia pages are tracked.
     analytics = (ROOT / 'scripts/plausible.html').read_text().strip()
     if '<script' in analytics:
         shutil.copy2(ROOT / 'analytics.js', output / 'analytics.js')
@@ -78,6 +80,9 @@ def build(output):
             page.write_text(content)
     else:
         print('Plausible is not configured; analytics disabled')
+    (output / 'peopling').mkdir()
+    redirect(output / 'peopling/index.html', 'Peopling', 'peopling.vanderwel.au')
+    redirect(output / 'agentic.html', 'How I use AI agents', 'agentic.vanderwel.au')
     validate(output)
 
 
