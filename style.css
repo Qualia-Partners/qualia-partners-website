@@ -236,9 +236,8 @@ li::marker { color: var(--blue); }
   padding-top: 2rem;
 }
 .person-partner { grid-template-columns: clamp(8rem, 12vw, 12rem) 1fr; }
-.person-photo, .person-initials { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.person-photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .person-photo, .author-photo { filter: grayscale(1); }
-.person-initials { display: grid; place-items: center; color: #52637e; background: var(--light); font-size: 1.9rem; }
 .person-role { color: var(--blue); font-size: .94rem; font-weight: 550; margin-block: .3rem .9rem; }
 .person-bio { color: var(--text); }
 
@@ -387,8 +386,8 @@ figcaption a { color: var(--blue); font-weight: 600; }
   .case-body, .article, details p { font-size: 1rem; }
   .stat-label { font-size: .8rem; }
   .person { grid-template-columns: 5.25rem 1fr; gap: 1.15rem; }
-  .person > div:not(.person-initials) { display: contents; }
-  .person-photo, .person-initials { grid-row: span 2; }
+  .person > div { display: contents; }
+  .person-photo { grid-row: span 2; }
   .person-name { align-self: end; }
   .person-role { margin: -.8rem 0 0; line-height: 1.4; font-size: .88rem; }
   .person-bio { grid-column: 1 / -1; }
