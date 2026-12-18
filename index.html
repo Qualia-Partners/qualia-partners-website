@@ -3,141 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Qualia Partners designs and builds AI-ready data platforms that transform raw data into trusted intelligence." />
+  <meta name="description" content="Qualia Partners designs, builds and modernises data platforms for organisations across Australia and New Zealand." />
   <meta property="og:title" content="Qualia Partners" />
-  <meta property="og:description" content="Clarity for the AI era begins with better data foundations." />
+  <meta property="og:description" content="AI starts with better data. Meet the people who design and build the platforms behind it." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://qualiapartners.com.au" />
+  <meta property="og:url" content="https://qualiapartners.com.au/" />
   <link rel="icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="./assets/favicon.png" />
-  <title>Qualia Partners</title>
+  <title>Qualia Partners | Data &amp; AI Consulting</title>
+  <link rel="preload" href="./assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body>
+<body id="top">
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#top" aria-label="Qualia Partners home">
-        <img class="brand-logo" src="./assets/logo.png" alt="Qualia Partners" />
+        <img src="./assets/wordmark.webp" alt="Qualia Partners" width="720" height="141" />
       </a>
-
-      <nav class="nav" aria-label="Primary">
-        <a href="./case-studies.html">Case Studies</a>
+      <button class="menu" type="button" aria-label="Menu" aria-controls="primary" aria-expanded="false" hidden></button>
+      <nav class="nav" aria-label="Primary" id="primary">
+        <a href="#approach">Our approach</a>
+        <a href="./case-studies.html">Case studies</a>
         <a href="./people.html">People</a>
-        <a href="./agentic.html">Agentic</a>
-        <a href="#approach">Approach</a>
-        <a class="nav-active" href="#contact">Contact</a>
+        <a href="./agentic.html">Agentic AI</a>
+        <a class="contact-link arrow diagonal" href="#contact">Get in touch</a>
       </nav>
-
-      <button class="menu" type="button" aria-label="Menu" id="menuBtn">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
 
-  <main id="top">
-    <section class="panel-shell">
-      <div class="wrap panel panel-hero">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <h1>Clarity for the AI era begins<br />with better data foundations.</h1>
-            <p class="hero-lead">
-              Qualia Partners designs and builds AI-ready data platforms that transform raw data into trusted intelligence.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#contact">Start a conversation</a>
-              <a class="btn btn-secondary" href="./case-studies.html">View our work</a>
-            </div>
-          </div>
-
-          <div class="hero-visual" aria-hidden="true">
-            <img src="./assets/hero-graphic.svg" alt="" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="statement">
-      <div class="wrap statement-inner">
-        <h2>Data is only valuable when it is understood,<br />trusted, and usable.</h2>
-        <p>
-          We help organisations design and build governed, scalable data platforms that enable advanced analytics, machine learning, and AI.
-        </p>
-        <p>
-          Our work focuses on establishing clean architecture, reliable pipelines, and durable data models that support long-term intelligence.
-        </p>
-        <div class="rule"></div>
-      </div>
-    </section>
-
-    <section id="work" class="cards">
+  <main>
+    <section class="hero">
+      <img class="hero-art" src="./assets/qualia-fold.webp" alt="" fetchpriority="high"
+           srcset="./assets/qualia-fold-small.webp 972w, ./assets/qualia-fold.webp 2025w"
+           sizes="(max-width: 700px) 105vw, 60vw" width="2025" height="1500" />
       <div class="wrap">
-        <div class="cards-grid">
-          <article class="card">
-            <div class="card-icon"><img src="./assets/icon-architecture.svg" alt="" /></div>
-            <h3>AI-ready data<br />platform architecture</h3>
-            <p>Design modern data platforms using Snowflake, cloud-native infrastructure, and scalable ingestion frameworks.</p>
-            <div class="card-accent"></div>
-          </article>
+        <p class="eyebrow">Data &amp; AI consulting</p>
+        <h1>AI starts with<br />better data<span>.</span></h1>
+        <p class="lead">We design, build and modernise data platforms for organisations across Australia and New Zealand.</p>
+        <a class="primary-link arrow" href="./case-studies.html">Explore our work</a>
+      </div>
+    </section>
 
-          <article class="card">
-            <div class="card-icon"><img src="./assets/icon-modelling.svg" alt="" /></div>
-            <h3>Data modelling<br />and foundation design</h3>
-            <p>Create governed, structured and reusable data models that enable reliable analytics and AI.</p>
-            <div class="card-accent"></div>
-          </article>
+    <section class="wrap results" aria-label="Project results">
+      <a href="./case-studies.html#insurance">
+        <strong>8.5M</strong>
+        <span class="arrow diagonal">Insurance policies migrated</span>
+      </a>
+      <a href="./case-studies.html#healthcare">
+        <strong>500K+</strong>
+        <span class="arrow diagonal">Patient records migrated</span>
+      </a>
+      <a href="./case-studies.html#water">
+        <strong>4M+</strong>
+        <span class="arrow diagonal">Utility assets on one platform</span>
+      </a>
+    </section>
 
-          <article class="card">
-            <div class="card-icon"><img src="./assets/icon-modernisation.svg" alt="" /></div>
-            <h3>Data platform<br />modernisation</h3>
-            <p>Transform fragmented legacy systems into unified, trusted and scalable data environments.</p>
-            <div class="card-accent"></div>
-          </article>
+    <section id="approach" class="approach">
+      <div class="wrap split">
+        <div id="about">
+          <p class="eyebrow">Our approach</p>
+          <h2>The people who design your platform build it too.</h2>
+          <a class="text-link arrow" href="./people.html">Meet our people</a>
         </div>
-
+        <div class="expertise">
+          <details open>
+            <summary>Data platform architecture</summary>
+            <p>We design cloud platforms and build the pipelines that bring data into them. We work with your team to decide who can access the data and how to trace it back to its source.</p>
+          </details>
+          <details>
+            <summary>Data modelling</summary>
+            <p>One customer can have several policies, addresses and account numbers. We bring those records together so your reporting tools and AI models work from the same customer history.</p>
+          </details>
+          <details>
+            <summary>Migration and modernisation</summary>
+            <p>We move data from legacy systems to platforms such as Snowflake and Microsoft Fabric. We reconcile records as we go so your teams can keep working through the change.</p>
+          </details>
+        </div>
       </div>
     </section>
 
-
-
-
-    <section class="signposts">
-      <div class="wrap signposts-grid">
-        <a class="signpost" href="./case-studies.html">
-          <p class="signpost-label">Case studies</p>
-          <h3>Selected engagements</h3>
-          <p class="signpost-text">Five programmes delivered across government and commercial insurance, healthcare, hospitality and utilities, covering the requirement, the platform delivered and the outcome achieved.</p>
-          <span class="signpost-cta">View case studies &rarr;</span>
+    <section id="work" class="wrap work">
+      <div class="work-heading">
+        <h2>Selected work</h2>
+        <a class="text-link arrow" href="./case-studies.html">All case studies</a>
+      </div>
+      <div class="work-grid">
+        <a href="./case-studies.html#government">
+          <img src="./assets/government.webp" alt="" width="1080" height="720" loading="lazy" />
+          <p class="eyebrow">Government insurance</p>
+          <h3 class="arrow diagonal">Moving five insurance systems onto one platform</h3>
         </a>
-
-        <a class="signpost" href="./people.html">
-          <p class="signpost-label">People</p>
-          <h3>Leadership and specialists</h3>
-          <p class="signpost-text">Senior practitioners across data architecture, engineering, migration and analytics. We lead the work and stay close to the delivery.</p>
-          <span class="signpost-cta">View our people &rarr;</span>
+        <a href="./case-studies.html#healthcare">
+          <img src="./assets/healthcare.webp" alt="" width="1080" height="720" loading="lazy" />
+          <p class="eyebrow">Healthcare</p>
+          <h3 class="arrow diagonal">One patient record across a network of clinics</h3>
+        </a>
+        <a href="./case-studies.html#water">
+          <img src="./assets/water.webp" alt="" width="1080" height="720" loading="lazy" />
+          <p class="eyebrow">Utilities</p>
+          <h3 class="arrow diagonal">Planning maintenance across six utility networks</h3>
         </a>
       </div>
     </section>
-
-    <section id="approach" class="cta">
-      <div class="wrap cta-inner">
-        <h2>Build the foundation for intelligent systems,</h2>
-        <p>
-          Qualia Partners helps organisations establish the data foundations required to confidently adopt AI and advanced analytics.
-        </p>
-        <a class="btn btn-primary btn-wide" href="mailto:contact@qualiapartners.com.au">Contact Qualia Partners</a>
-      </div>
-    </section>
-
   </main>
 
   <footer id="contact" class="footer">
-    <div class="wrap footer-inner">
-      <img class="footer-logo" src="./assets/logo.png" alt="Qualia Partners" />
-      <div class="footer-tag">Clarity. Precision. Intelligence.</div>
-      <div class="footer-email">contact@qualiapartners.com.au</div>
+    <div class="wrap">
+      <div class="enquiry">
+        <h2>Let’s talk.</h2>
+        <a class="arrow diagonal" href="mailto:contact@qualiapartners.com.au">contact@qualiapartners.com.au</a>
+      </div>
+      <div class="footer-base">
+        <a class="brand" href="#top" aria-label="Qualia Partners home">
+          <img src="./assets/wordmark.webp" alt="Qualia Partners" width="720" height="141" loading="lazy" />
+        </a>
+        <a class="arrow" href="#top">Back to top</a>
+      </div>
     </div>
   </footer>
-
   <script src="./script.js"></script>
 </body>
 </html>

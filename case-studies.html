@@ -11,48 +11,50 @@
   <link rel="icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="./assets/favicon.png" />
   <title>Case Studies | Qualia Partners</title>
+  <link rel="preload" href="./assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body>
+<body id="top">
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="./index.html" aria-label="Qualia Partners home">
-        <img class="brand-logo" src="./assets/logo.png" alt="Qualia Partners" />
+        <img src="./assets/wordmark.webp" alt="Qualia Partners" width="720" height="141" />
       </a>
-
-      <nav class="nav" aria-label="Primary">
-        <a class="nav-active" href="./case-studies.html" aria-current="page">Case Studies</a>
+      <button class="menu" type="button" aria-label="Menu" aria-controls="primary" aria-expanded="false" hidden></button>
+      <nav class="nav" aria-label="Primary" id="primary">
+        <a href="./index.html#approach">Our approach</a>
+        <a href="./case-studies.html" aria-current="page">Case studies</a>
         <a href="./people.html">People</a>
-        <a href="./agentic.html">Agentic</a>
-        <a href="./index.html#approach">Approach</a>
-        <a href="./index.html#contact">Contact</a>
+        <a href="./agentic.html">Agentic AI</a>
+        <a class="contact-link arrow diagonal" href="#contact">Get in touch</a>
       </nav>
-
-      <button class="menu" type="button" aria-label="Menu" id="menuBtn">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
 
-  <main id="top">
-    <section class="panel-shell">
-      <div class="wrap panel page-hero">
-        <p class="eyebrow">Selected work</p>
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
         <h1>Case studies</h1>
-        <p>
-          Real-world examples of how we have helped tier-one organisations transform their data platforms,
-          migrate critical systems, and deliver business-critical capability at scale.
-        </p>
+        <p>Five projects across Australia and New Zealand. What our clients needed, what we built and what changed.</p>
       </div>
     </section>
 
-    <section class="cases">
-      <div class="wrap cases-list">
-
-        <article class="case">
+    <section class="wrap">
+      <nav class="case-index" aria-label="Jump to a case study">
+        <a href="#government">Government insurance</a>
+        <a href="#insurance">Commercial insurance</a>
+        <a href="#healthcare">Healthcare</a>
+        <a href="#hospitality">Hospitality</a>
+        <a href="#water">Utilities</a>
+      </nav>
+      <!-- Illustrative photos, in order, under unsplash.com/license (images.unsplash.com/photo-):
+           1506973035872-a4ec16b8e8d9, 1486406146926-c627a92ad1ab, 1576091160399-112ba8d25d1d,
+           1517248135467-4c7edcad34c4, 1518837695005-2083093ee35b. -->
+      <div>
+        <article class="case" id="government">
           <div class="case-head">
-            <p class="case-eyebrow">Case Study</p>
-            <h2>Government Insurer</h2>
+            <img src="./assets/government.webp" alt="" width="1080" height="720" />
+            <h2>Government insurer</h2>
             <p class="case-sub">$360M Technology Transformation</p>
             <div class="stats">
               <div class="stat"><div class="stat-num">$2.7B</div><div class="stat-label">Annual Operations</div></div>
@@ -83,10 +85,10 @@
           </div>
         </article>
 
-        <article class="case">
+        <article class="case" id="insurance">
           <div class="case-head">
-            <p class="case-eyebrow">Case Study</p>
-            <h2>Major Insurer</h2>
+            <img src="./assets/insurance.webp" alt="" width="1080" height="720" loading="lazy" />
+            <h2>Major insurer</h2>
             <p class="case-sub">$1B+ Customer Data Platform</p>
             <div class="stats">
               <div class="stat"><div class="stat-num">10M+</div><div class="stat-label">Customer Records</div></div>
@@ -119,10 +121,10 @@
           </div>
         </article>
 
-        <article class="case">
+        <article class="case" id="healthcare">
           <div class="case-head">
-            <p class="case-eyebrow">Case Study</p>
-            <h2>Healthcare Provider Network</h2>
+            <img src="./assets/healthcare.webp" alt="" width="1080" height="720" loading="lazy" />
+            <h2>Healthcare provider network</h2>
             <p class="case-sub">Patient Loyalty Platform</p>
             <div class="stats">
               <div class="stat"><div class="stat-num">500K+</div><div class="stat-label">Patient Records</div></div>
@@ -155,10 +157,10 @@
           </div>
         </article>
 
-        <article class="case">
+        <article class="case" id="hospitality">
           <div class="case-head">
-            <p class="case-eyebrow">Case Study</p>
-            <h2>Restaurant Chain</h2>
+            <img src="./assets/hospitality.webp" alt="" width="1080" height="720" loading="lazy" />
+            <h2>Restaurant chain</h2>
             <p class="case-sub">Modern Data &amp; Analytics Platform</p>
             <div class="stats">
               <div class="stat"><div class="stat-num">47</div><div class="stat-label">Restaurant Locations</div></div>
@@ -191,10 +193,10 @@
           </div>
         </article>
 
-        <article class="case">
+        <article class="case" id="water">
           <div class="case-head">
-            <p class="case-eyebrow">Case Study</p>
-            <h2>Water Utility</h2>
+            <img src="./assets/water.webp" alt="" width="1080" height="720" loading="lazy" />
+            <h2>Water utility</h2>
             <p class="case-sub">Asset Management Data Platform</p>
             <div class="stats">
               <div class="stat"><div class="stat-num">4M+</div><div class="stat-label">Assets Managed</div></div>
@@ -226,35 +228,25 @@
             </div>
           </div>
         </article>
-
       </div>
-    </section>
 
-    <section class="note">
-      <div class="wrap">
-        <p>
-          Client identities are withheld under commercial confidentiality. Figures describe programme scale at the
-          time of delivery; where an outcome is a target rather than a measured result, it is stated as such.
-        </p>
-      </div>
-    </section>
-
-    <section class="cta">
-      <div class="wrap cta-inner">
-        <h2>Build the foundation for intelligent systems,</h2>
-        <p>
-          Qualia Partners helps organisations establish the data foundations required to confidently adopt AI and advanced analytics.
-        </p>
-        <a class="btn btn-primary btn-wide" href="mailto:contact@qualiapartners.com.au">Contact Qualia Partners</a>
-      </div>
+      <p class="note">Client identities are withheld under commercial confidentiality. Photographs are illustrative.
+        Figures describe programme scale at the time of delivery. Where an outcome is a target rather than a measured result, it is stated as such.</p>
     </section>
   </main>
 
   <footer id="contact" class="footer">
-    <div class="wrap footer-inner">
-      <img class="footer-logo" src="./assets/logo.png" alt="Qualia Partners" />
-      <div class="footer-tag">Clarity. Precision. Intelligence.</div>
-      <div class="footer-email">contact@qualiapartners.com.au</div>
+    <div class="wrap">
+      <div class="enquiry">
+        <h2>Let’s talk.</h2>
+        <a class="arrow diagonal" href="mailto:contact@qualiapartners.com.au">contact@qualiapartners.com.au</a>
+      </div>
+      <div class="footer-base">
+        <a class="brand" href="./index.html" aria-label="Qualia Partners home">
+          <img src="./assets/wordmark.webp" alt="Qualia Partners" width="720" height="141" loading="lazy" />
+        </a>
+        <a class="arrow" href="#top">Back to top</a>
+      </div>
     </div>
   </footer>
 

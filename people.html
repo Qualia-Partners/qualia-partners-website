@@ -11,34 +11,31 @@
   <link rel="icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="./assets/favicon.png" />
   <title>People | Qualia Partners</title>
+  <link rel="preload" href="./assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body>
+<body id="top">
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="./index.html" aria-label="Qualia Partners home">
-        <img class="brand-logo" src="./assets/logo.png" alt="Qualia Partners" />
+        <img src="./assets/wordmark.webp" alt="Qualia Partners" width="720" height="141" />
       </a>
-
-      <nav class="nav" aria-label="Primary">
-        <a href="./case-studies.html">Case Studies</a>
-        <a class="nav-active" href="./people.html" aria-current="page">People</a>
-        <a href="./agentic.html">Agentic</a>
-        <a href="./index.html#approach">Approach</a>
-        <a href="./index.html#contact">Contact</a>
+      <button class="menu" type="button" aria-label="Menu" aria-controls="primary" aria-expanded="false" hidden></button>
+      <nav class="nav" aria-label="Primary" id="primary">
+        <a href="./index.html#approach">Our approach</a>
+        <a href="./case-studies.html">Case studies</a>
+        <a href="./people.html" aria-current="page">People</a>
+        <a href="./agentic.html">Agentic AI</a>
+        <a class="contact-link arrow diagonal" href="#contact">Get in touch</a>
       </nav>
-
-      <button class="menu" type="button" aria-label="Menu" id="menuBtn">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
 
-  <main id="top">
-    <section class="panel-shell">
-      <div class="wrap panel page-hero people-hero">
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
         <h1>Our people</h1>
-        <p>Senior practitioners across data architecture, engineering, migration and analytics. We lead the work and stay close to the delivery.</p>
+        <p>Meet the partners and specialists who design, build and migrate our clients’ data platforms.</p>
       </div>
     </section>
 
@@ -46,13 +43,13 @@
       <div class="wrap">
         
         <div class="people-group">
-          <p class="group-label">Leadership</p>
+          <h2 class="group-label">Leadership</h2>
           <div class="people-grid">
 
             <article class="person person-partner" id="stefan-van-der-wel">
               <img class="person-photo" src="./assets/team/stefan.jpg" alt="Stefan van der Wel" width="120" height="120" loading="lazy" />
               <div>
-                <p class="person-name">Stefan van der Wel</p>
+                <h3 class="person-name">Stefan van der Wel</h3>
                 <p class="person-role">Director/Owner</p>
                 <p class="person-bio">Data and software architect with over twenty years' experience in insurance, banking and telecommunications. Specialises in enterprise data architecture: canonical data modelling, systems integration, and the governance and access controls around large data estates. Leads client programmes from design through to delivery.</p>
               </div>
@@ -61,7 +58,7 @@
             <article class="person person-partner">
               <img class="person-photo" src="./assets/team/james.jpg" alt="James Choi" width="120" height="120" loading="lazy" />
               <div>
-                <p class="person-name">James Choi</p>
+                <h3 class="person-name">James Choi</h3>
                 <p class="person-role">Director/Owner</p>
                 <p class="person-bio">Data and technology consultant with extensive insurance sector experience across Australia and New Zealand. Leads complex data migration programmes, with responsibility for delivery, commercial structure and client engagement. Previously technical co-founder of Auror, a New Zealand technology company.</p>
               </div>
@@ -71,13 +68,13 @@
         </div>
 
         <div class="people-group">
-          <p class="group-label">Our team and associates</p>
+          <h2 class="group-label">Our team and associates</h2>
           <div class="people-grid">
 
             <article class="person">
               <img class="person-photo" src="./assets/team/jonathan.jpg" alt="Jonathan Workman" width="96" height="96" loading="lazy" />
               <div>
-                <p class="person-name">Jonathan Workman</p>
+                <h3 class="person-name">Jonathan Workman</h3>
                 <p class="person-role">Data Engineering &amp; Analytics</p>
                 <p class="person-bio">Data engineer and analytics lead. Builds the pipelines and reporting platforms behind operational and regulatory reporting, and has led analytics teams across financial services, insurance, telecommunications and government.</p>
               </div>
@@ -86,7 +83,7 @@
             <article class="person">
               <img class="person-photo" src="./assets/team/sunil.jpg" alt="Sunil Reddy" width="96" height="96" loading="lazy" />
               <div>
-                <p class="person-name">Sunil Reddy</p>
+                <h3 class="person-name">Sunil Reddy</h3>
                 <p class="person-role">Business Intelligence &amp; Data Warehousing</p>
                 <p class="person-bio">Data consultant with twenty years across data warehousing, enterprise data modelling and reporting for large New Zealand and Australian organisations, on both on-premise estates and cloud platforms.</p>
               </div>
@@ -95,7 +92,7 @@
             <article class="person">
               <img class="person-photo" src="./assets/team/sudhir.jpg" alt="Sudhir Reddy" width="96" height="96" loading="lazy" />
               <div>
-                <p class="person-name">Sudhir Reddy</p>
+                <h3 class="person-name">Sudhir Reddy</h3>
                 <p class="person-role">Cloud &amp; Enterprise Architecture</p>
                 <p class="person-bio">Enterprise architect with fifteen years designing high-availability cloud infrastructure, master data and data quality platforms, and secure payments systems.</p>
               </div>
@@ -105,7 +102,7 @@
             <article class="person">
               <img class="person-photo" src="./assets/team/oliver.jpg" alt="Oliver Engelmann" width="96" height="96" loading="lazy" />
               <div>
-                <p class="person-name">Oliver Engelmann</p>
+                <h3 class="person-name">Oliver Engelmann</h3>
                 <p class="person-role">AI Strategy &amp; Delivery Accelerators</p>
                 <p class="person-bio">Engineering leader responsible for AI strategy and delivery accelerators: the automated code conversion, testing and tooling that removes manual effort from large-scale migration programmes. Background in data platform engineering, cloud operations and engineering management across financial services, cloud services and consulting.</p>
               </div>
@@ -114,7 +111,7 @@
             <article class="person">
               <img class="person-photo" src="./assets/team/cesar.jpg" alt="Cesar Tirado" width="96" height="96" loading="lazy" />
               <div>
-                <p class="person-name">Cesar Tirado</p>
+                <h3 class="person-name">Cesar Tirado</h3>
                 <p class="person-role">Information Management &amp; Data Migration</p>
                 <p class="person-bio">Information management consultant with over twenty years delivering data warehousing, business intelligence and data governance across insurance, banking, telecommunications and government, including large insurance data migration. Previously with Tenzing, Servian, National Australia Bank and ASB Bank.</p>
               </div>
@@ -123,7 +120,7 @@
             <article class="person">
               <img class="person-photo" src="./assets/team/tim.jpg" alt="Tim Eddon" width="96" height="96" loading="lazy" />
               <div>
-                <p class="person-name">Tim Eddon</p>
+                <h3 class="person-name">Tim Eddon</h3>
                 <p class="person-role">Cloud Data &amp; Machine Learning Engineering</p>
                 <p class="person-bio">Machine learning and data engineer. Builds analytics platforms and takes machine learning models into production for large consumer and technology organisations.</p>
               </div>
@@ -132,7 +129,7 @@
             <article class="person">
               <img class="person-photo" src="./assets/team/saranya.jpg" alt="Saranya Ezhumalai" width="96" height="96" loading="lazy" />
               <div>
-                <p class="person-name">Saranya Ezhumalai</p>
+                <h3 class="person-name">Saranya Ezhumalai</h3>
                 <p class="person-role">Data Engineering &amp; Warehouse Modernisation</p>
                 <p class="person-bio">Senior data engineer with sixteen years migrating legacy data estates to modern cloud warehouses, covering code refactoring, reconciliation and migration automation.</p>
               </div>
@@ -141,7 +138,7 @@
             <article class="person">
               <div class="person-initials" aria-hidden="true">AT</div>
               <div>
-                <p class="person-name">Anna Tutundjian</p>
+                <h3 class="person-name">Anna Tutundjian</h3>
                 <p class="person-role">Business Analysis &amp; Data Migration</p>
                 <p class="person-bio">Business analyst specialising in data migration. Works between business stakeholders and engineering teams on migration scope, data quality requirements, reconciliation criteria and delivery acceptance, across financial services, health and utilities.</p>
               </div>
@@ -150,7 +147,7 @@
             <article class="person">
               <img class="person-photo" src="./assets/team/beau.jpg" alt="Beau Williams" width="96" height="96" loading="lazy" />
               <div>
-                <p class="person-name">Beau Williams</p>
+                <h3 class="person-name">Beau Williams</h3>
                 <p class="person-role">Full-Stack &amp; Agentic Systems</p>
                 <p class="person-bio">Full-stack engineer working on agentic systems and the transaction infrastructure that supports autonomous software.</p>
               </div>
@@ -158,24 +155,22 @@
 
           </div>
         </div>
-      </div>    </section>
-
-    <section class="cta">
-      <div class="wrap cta-inner">
-        <h2>Build the foundation for intelligent systems,</h2>
-        <p>
-          Qualia Partners helps organisations establish the data foundations required to confidently adopt AI and advanced analytics.
-        </p>
-        <a class="btn btn-primary btn-wide" href="mailto:contact@qualiapartners.com.au">Contact Qualia Partners</a>
       </div>
     </section>
   </main>
 
   <footer id="contact" class="footer">
-    <div class="wrap footer-inner">
-      <img class="footer-logo" src="./assets/logo.png" alt="Qualia Partners" />
-      <div class="footer-tag">Clarity. Precision. Intelligence.</div>
-      <div class="footer-email">contact@qualiapartners.com.au</div>
+    <div class="wrap">
+      <div class="enquiry">
+        <h2>Let’s talk.</h2>
+        <a class="arrow diagonal" href="mailto:contact@qualiapartners.com.au">contact@qualiapartners.com.au</a>
+      </div>
+      <div class="footer-base">
+        <a class="brand" href="./index.html" aria-label="Qualia Partners home">
+          <img src="./assets/wordmark.webp" alt="Qualia Partners" width="720" height="141" loading="lazy" />
+        </a>
+        <a class="arrow" href="#top">Back to top</a>
+      </div>
     </div>
   </footer>
 

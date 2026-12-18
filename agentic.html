@@ -14,32 +14,29 @@
   <link rel="icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="./assets/favicon.png" />
   <title>How I use AI agents | Qualia Partners</title>
+  <link rel="preload" href="./assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body>
+<body id="top">
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="./index.html" aria-label="Qualia Partners home">
-        <img class="brand-logo" src="./assets/logo.png" alt="Qualia Partners" />
+        <img src="./assets/wordmark.webp" alt="Qualia Partners" width="720" height="141" />
       </a>
-
-      <nav class="nav" aria-label="Primary">
-        <a href="./case-studies.html">Case Studies</a>
+      <button class="menu" type="button" aria-label="Menu" aria-controls="primary" aria-expanded="false" hidden></button>
+      <nav class="nav" aria-label="Primary" id="primary">
+        <a href="./index.html#approach">Our approach</a>
+        <a href="./case-studies.html">Case studies</a>
         <a href="./people.html">People</a>
-        <a class="nav-active" href="./agentic.html" aria-current="page">Agentic</a>
-        <a href="./index.html#approach">Approach</a>
-        <a href="./index.html#contact">Contact</a>
+        <a href="./agentic.html" aria-current="page">Agentic AI</a>
+        <a class="contact-link arrow diagonal" href="#contact">Get in touch</a>
       </nav>
-
-      <button class="menu" type="button" aria-label="Menu" id="menuBtn">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
 
-  <main id="top">
-    <section class="panel-shell">
-      <div class="wrap panel page-hero">
+  <main class="article">
+    <section class="page-hero">
+      <div class="wrap">
         <p class="eyebrow">Engineering notes</p>
         <h1>How I use AI agents</h1>
         <p>
@@ -47,20 +44,20 @@
           My main channel is T3 Code talking to OMP; OMP built this page and drew the diagrams.
           This is my setup as of today. By next week, who knows: it's moving that fast.
         </p>
-        <div class="author">
-          <img class="author-photo" src="./assets/team/stefan.jpg" alt="Stefan van der Wel" width="72" height="72" />
-          <div>
-            <p class="author-name">Stefan van der Wel</p>
-            <p class="author-bio">Director of Qualia Partners. Data and software architect with twenty years in insurance, banking and telecommunications. I design the data foundations companies need before AI can do anything useful, and I use agents like these every day to build them.</p>
-            <a class="author-link" href="./people.html#stefan-van-der-wel">Full bio &rarr;</a>
-          </div>
-        </div>
       </div>
     </section>
+    <div class="wrap author">
+      <img class="author-photo" src="./assets/team/stefan.jpg" alt="Stefan van der Wel" width="72" height="72" />
+      <div>
+        <p class="author-name">Stefan van der Wel</p>
+        <p>Director of Qualia Partners. Data and software architect with twenty years in insurance, banking and telecommunications. I design the data foundations companies need before AI can do anything useful, and I use agents like these every day to build them.</p>
+        <a class="text-link arrow" href="./people.html#stefan-van-der-wel">Full bio</a>
+      </div>
+    </div>
 
     <section class="diagrams">
       <div class="wrap diagrams-list">
-        <figure class="panel diagram">
+        <figure class="diagram">
           <a href="./assets/agentic-01-surfaces.svg"><img src="./assets/agentic-01-surfaces.svg" alt="Diagram 01: WhatsApp, T3 Code, web portals and Tern, the route behind each, and the capabilities every agent shares" width="1600" height="1690" /></a>
           <figcaption>01: Where I talk to them and what they share. Full size as <a href="./assets/agentic-01-surfaces.svg">SVG</a> or <a href="./assets/agentic-01-surfaces.png">PNG</a>.</figcaption>
         </figure>
@@ -80,10 +77,10 @@
       <div class="wrap">
         <div class="section-head"><p class="eyebrow">Where I talk to them</p><h2>Four surfaces</h2></div>
         <div class="cards-grid cards-grid-2">
-          <article class="card"><h3>WhatsApp</h3><p>Always with me. A gateway checks who's speaking and passes the message to Hermes. Replies, files and images come back in the same chat.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>T3 Code</h3><p>My main channel. One screen for all four agents: threads, approvals, code changes and previews. Most days I talk to OMP here. T3 isn't an agent; it translates between the screen and each agent.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Web portals</h3><p>My own dashboards for finance, health, property and research. The ones that hold my data sit behind sign-in. They show results, they don't chat. The agents build and deploy them.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Tern</h3><p>A terminal app on the Mac mini that keeps running when I log off. Long builds, tests and subagents stay visible, and I can step in at any time.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>WhatsApp</h3><p>Always with me. A gateway checks who's speaking and passes the message to Hermes. Replies, files and images come back in the same chat.</p></article>
+          <article class="card"><h3>T3 Code</h3><p>My main channel. One screen for all four agents: threads, approvals, code changes and previews. Most days I talk to OMP here. T3 isn't an agent; it translates between the screen and each agent.</p></article>
+          <article class="card"><h3>Web portals</h3><p>My own dashboards for finance, health, property and research. The ones that hold my data sit behind sign-in. They show results, they don't chat. The agents build and deploy them.</p></article>
+          <article class="card"><h3>Tern</h3><p>A terminal app on the Mac mini that keeps running when I log off. Long builds, tests and subagents stay visible, and I can step in at any time.</p></article>
         </div>
       </div>
     </section>
@@ -92,15 +89,15 @@
       <div class="wrap">
         <div class="section-head"><p class="eyebrow">The agents</p><h2>One assistant, three coding agents</h2></div>
         <div class="cards-grid cards-grid-2">
-          <article class="card"><h3>Hermes</h3><p>An open-source assistant that runs all day on a cloud server. It doesn't do much coding. It's mostly my admin assistant: it answers me on WhatsApp, does research and runs scheduled jobs, like a pre-market portfolio brief. It also runs task bots that people can tag in a group chat, a bit like Grok on X: an investment analyst, a medical analyst that helps a family member make sense of results, and a rental scout.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Codex, Claude Code and OMP</h3><p>Three coding agents: OpenAI's Codex, Anthropic's Claude Code and Oh My Pi, an open agent that's easy to script. I use them somewhat interchangeably, and one can check another's work. For deep engineering I'm trying to stick to OMP: it runs teams of subagents and long jobs well, and it can switch between model providers.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Hermes</h3><p>An open-source assistant that runs all day on a cloud server. It doesn't do much coding. It's mostly my admin assistant: it answers me on WhatsApp, does research and runs scheduled jobs, like a pre-market portfolio brief. It also runs task bots that people can tag in a group chat, a bit like Grok on X: an investment analyst, a medical analyst that helps a family member make sense of results, and a rental scout.</p></article>
+          <article class="card"><h3>Codex, Claude Code and OMP</h3><p>Three coding agents: OpenAI's Codex, Anthropic's Claude Code and Oh My Pi, an open agent that's easy to script. I use them somewhat interchangeably, and one can check another's work. For deep engineering I'm trying to stick to OMP: it runs teams of subagents and long jobs well, and it can switch between model providers.</p></article>
         </div>
       </div>
     </section>
 
     <section class="diagrams">
       <div class="wrap diagrams-list">
-        <figure class="panel diagram">
+        <figure class="diagram">
           <a href="./assets/agentic-02-shared.svg"><img src="./assets/agentic-02-shared.svg" alt="Diagram 02: shared skills, tools, data, memory and keys used by every agent, and the test and release pipeline" width="1600" height="1850" loading="lazy" /></a>
           <figcaption>02: What they share, in detail. Full size as <a href="./assets/agentic-02-shared.svg">SVG</a> or <a href="./assets/agentic-02-shared.png">PNG</a>.</figcaption>
         </figure>
@@ -121,13 +118,13 @@
       <div class="wrap">
         <div class="section-head"><p class="eyebrow">What they share</p><h2>Same foundations, separate permissions</h2></div>
         <div class="cards-grid">
-          <article class="card"><h3>Skills</h3><p>Written playbooks: how to deploy a portal, how to read a chat, how to write. One library in Git, installed into each agent that needs them. A skill says how. It grants no access.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Tools</h3><p>Browser, GitHub, databases, search over my messages and deploy scripts. Same tools for every agent, switched on agent by agent.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Data store (Neon)</h3><p>A cloud Postgres database that holds the record: my WhatsApp, email, SMS and Discord messages, an index of the people and projects in them, and my portfolio and health data. Each source has its own section and access rules. Any agent can search it, so none has to ask me what was said.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Hindsight memory</h3><p>Long-term memory across sessions and agents, also stored in Neon. Engineering decisions and fixes go in one shared bank. Personal memory lives in a separate one.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>1Password</h3><p>Each agent has its own vault and login. The three coding agents also share one vault for common keys. A key goes to the one program that needs it. Never into a prompt or a file.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Mac mini and cloud server</h3><p>The mini is the always-on workshop. Every project, branch and build lives there as files, and Tern runs the long jobs against them. The cloud server is the showroom: Hermes and the portals run there. Admin access is over a private network.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Test and release pipeline</h3><p>Agents send tests for a fixed commit to a queue. It starts AWS servers on demand, runs the jobs and stops them a few minutes after the work ends. Nightly and release runs must pass before anything ships. New dev builds land on my laptop in a minute or two so I can play-test. Portals deploy from reviewed commits with the old version kept ready to roll back.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>Skills</h3><p>Written playbooks: how to deploy a portal, how to read a chat, how to write. One library in Git, installed into each agent that needs them. A skill says how. It grants no access.</p></article>
+          <article class="card"><h3>Tools</h3><p>Browser, GitHub, databases, search over my messages and deploy scripts. Same tools for every agent, switched on agent by agent.</p></article>
+          <article class="card"><h3>Data store (Neon)</h3><p>A cloud Postgres database that holds the record: my WhatsApp, email, SMS and Discord messages, an index of the people and projects in them, and my portfolio and health data. Each source has its own section and access rules. Any agent can search it, so none has to ask me what was said.</p></article>
+          <article class="card"><h3>Hindsight memory</h3><p>Long-term memory across sessions and agents, also stored in Neon. Engineering decisions and fixes go in one shared bank. Personal memory lives in a separate one.</p></article>
+          <article class="card"><h3>1Password</h3><p>Each agent has its own vault and login. The three coding agents also share one vault for common keys. A key goes to the one program that needs it. Never into a prompt or a file.</p></article>
+          <article class="card"><h3>Mac mini and cloud server</h3><p>The mini is the always-on workshop. Every project, branch and build lives there as files, and Tern runs the long jobs against them. The cloud server is the showroom: Hermes and the portals run there. Admin access is over a private network.</p></article>
+          <article class="card"><h3>Test and release pipeline</h3><p>Agents send tests for a fixed commit to a queue. It starts AWS servers on demand, runs the jobs and stops them a few minutes after the work ends. Nightly and release runs must pass before anything ships. New dev builds land on my laptop in a minute or two so I can play-test. Portals deploy from reviewed commits with the old version kept ready to roll back.</p></article>
         </div>
       </div>
     </section>
@@ -137,13 +134,13 @@
         <h2>Skills tell agents how. Tools do. Neon holds the record.<br />Hindsight remembers. 1Password holds the keys.</h2>
         <p>Sharing a tool doesn't share permission. Each agent gets what its own login allows. Sharing memory doesn't share a conversation either: an agent recalls the facts, not another agent's whole chat.</p>
         <p>None of this makes the agents smarter. It makes them work together. That turned out to be the harder problem.</p>
-        <div class="rule"></div>
+        
       </div>
     </section>
 
     <section class="diagrams">
       <div class="wrap diagrams-list">
-        <figure class="panel diagram">
+        <figure class="diagram">
           <a href="./assets/agentic-03-sessions.svg"><img src="./assets/agentic-03-sessions.svg" alt="Diagram 03: one long-running session per big workstream steering its own subagents, plus short threads for smaller jobs" width="1600" height="1260" loading="lazy" /></a>
           <figcaption>03: How I run the work. Full size as <a href="./assets/agentic-03-sessions.svg">SVG</a> or <a href="./assets/agentic-03-sessions.png">PNG</a>.</figcaption>
         </figure>
@@ -176,7 +173,7 @@
           someone has to keep the whole picture while everyone else gets their hands dirty. Mix the two and the context
           goes first.
         </p>
-        <div class="rule"></div>
+        
       </div>
     </section>
 
@@ -191,14 +188,14 @@
             <li>The integrator lands the passing work in the one shared build.</li>
             <li>Minutes later the build is on my laptop with the feature on. I play-test and reply.</li>
             <li>Nightly AWS runs gate the release.</li>
-          </ol><div class="card-accent"></div></article>
+          </ol></article>
           <article class="card"><h3>A change to a portal</h3><ol class="flow">
             <li>I ask OMP in T3: say, add a chart to the finance dashboard.</li>
             <li>It loads the portal skill: where that code lives and how it deploys.</li>
             <li>It changes the code on the mini, runs the tests and commits.</li>
             <li>It deploys over the private network, checks the live site and keeps the old version ready to roll back.</li>
             <li>I open the dashboard and see it.</li>
-          </ol><div class="card-accent"></div></article>
+          </ol></article>
           <article class="card"><h3>This page and its LinkedIn post</h3><ol class="flow">
             <li>I asked OMP to look at a WhatsApp chat where Hermes had drawn a first version of these diagrams.</li>
             <li>It found the chat in my message archive in Neon.</li>
@@ -206,12 +203,12 @@
             <li>It built the page and diagrams and published them here.</li>
             <li>It signed in to LinkedIn in its own browser, using two logins I shared from 1Password and a code texted to my phone.</li>
             <li>It saved the post as a draft for me to check and publish.</li>
-          </ol><div class="card-accent"></div></article>
+          </ol></article>
           <article class="card"><h3>A question in a group chat</h3><ol class="flow">
             <li>Someone in a WhatsApp group tags the investment analyst about a stock.</li>
             <li>Hermes picks it up and researches it.</li>
             <li>It replies in the same chat with a reasoned call.</li>
-          </ol><div class="card-accent"></div></article>
+          </ol></article>
         </div>
       </div>
     </section>
@@ -220,32 +217,33 @@
       <div class="wrap">
         <div class="section-head"><p class="eyebrow">What I've learned</p><h2>The habits that make it work</h2></div>
         <div class="cards-grid">
-          <article class="card"><h3>"Done" isn't done</h3><p>Agents report success that didn't happen. A game feature only counts as tested when the game shows it fired, not when an agent says so.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>I'm the bottleneck</h3><p>So builds come to me first. New features land on my laptop in minutes, before the long test runs, so I can steer early.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>One build, switches for everything</h3><p>Every new behaviour ships switched off. Tests compare on and off in the same build, instead of a build per idea or per agent.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>I don't manage the subagents</h3><p>I can see them. I just don't want to track them. So the DuneCity session keeps one status record: what I asked for, who owns it, what's landed and what's waiting.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Different agents, one workspace</h3><p>In T3 one agent can hand a task to another or message its session, and they do. The harder part is sharing files: a small tool lets Codex, Claude Code and OMP claim what they touch, take turns on builds and leave each other notes.</p><div class="card-accent"></div></article>
-          <article class="card"><h3>Only the keys they need</h3><p>To draft the LinkedIn post I shared two logins with the agents' vault, not my whole password manager.</p><div class="card-accent"></div></article>
+          <article class="card"><h3>"Done" isn't done</h3><p>Agents report success that didn't happen. A game feature only counts as tested when the game shows it fired, not when an agent says so.</p></article>
+          <article class="card"><h3>I'm the bottleneck</h3><p>So builds come to me first. New features land on my laptop in minutes, before the long test runs, so I can steer early.</p></article>
+          <article class="card"><h3>One build, switches for everything</h3><p>Every new behaviour ships switched off. Tests compare on and off in the same build, instead of a build per idea or per agent.</p></article>
+          <article class="card"><h3>I don't manage the subagents</h3><p>I can see them. I just don't want to track them. So the DuneCity session keeps one status record: what I asked for, who owns it, what's landed and what's waiting.</p></article>
+          <article class="card"><h3>Different agents, one workspace</h3><p>In T3 one agent can hand a task to another or message its session, and they do. The harder part is sharing files: a small tool lets Codex, Claude Code and OMP claim what they touch, take turns on builds and leave each other notes.</p></article>
+          <article class="card"><h3>Only the keys they need</h3><p>To draft the LinkedIn post I shared two logins with the agents' vault, not my whole password manager.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="cta">
-      <div class="wrap cta-inner">
-        <h2>Want something like this for your team?</h2>
-        <p>
-          The hard part isn't the agents. It's the shared context, data and access they work from. That's what Qualia Partners builds.
-        </p>
-        <a class="btn btn-primary btn-wide" href="mailto:contact@qualiapartners.com.au">Talk to us</a>
-      </div>
-    </section>
   </main>
 
   <footer id="contact" class="footer">
-    <div class="wrap footer-inner">
-      <img class="footer-logo" src="./assets/logo.png" alt="Qualia Partners" />
-      <div class="footer-tag">Clarity. Precision. Intelligence.</div>
-      <div class="footer-email">contact@qualiapartners.com.au</div>
+    <div class="wrap">
+      <div class="enquiry">
+        <div>
+          <h2>Want something like this for your team?</h2>
+          <p>The hard part isn't the agents. It's the shared context, data and access they work from. That's what Qualia Partners builds.</p>
+        </div>
+        <a class="arrow diagonal" href="mailto:contact@qualiapartners.com.au">contact@qualiapartners.com.au</a>
+      </div>
+      <div class="footer-base">
+        <a class="brand" href="./index.html" aria-label="Qualia Partners home">
+          <img src="./assets/wordmark.webp" alt="Qualia Partners" width="720" height="141" loading="lazy" />
+        </a>
+        <a class="arrow" href="#top">Back to top</a>
+      </div>
     </div>
   </footer>
 
