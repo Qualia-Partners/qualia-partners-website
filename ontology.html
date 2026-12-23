@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="What happens when you tell your insurer you’ve moved? Stefan van der Wel explains conceptual modelling, semantic models and ontologies with one change of address." />
+  <meta name="author" content="Stefan van der Wel" />
+  <meta property="og:title" content="What is an ontology, and haven’t we been doing this for 50 years?" />
+  <meta property="og:description" content="Two addresses can be identical for twenty years and mean quite different things. It matters when you give an AI agent permission to change one." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://qualiapartners.com.au/ontology.html" />
+  <meta property="og:image" content="https://qualiapartners.com.au/assets/insurance.webp" />
+  <link rel="canonical" href="https://qualiapartners.com.au/ontology.html" />
+  <link rel="icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="./assets/favicon.png" />
+  <title>What is an ontology, and haven’t we been doing this for 50 years? | Qualia Partners</title>
+  <link rel="preload" href="./assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Qualia Partners home">
+        <img src="./assets/wordmark.webp" alt="Qualia Partners" width="720" height="141" />
+      </a>
+      <button class="menu" type="button" aria-label="Menu" aria-controls="primary" aria-expanded="false" hidden></button>
+      <nav class="nav" aria-label="Primary" id="primary">
+        <a href="./index.html#approach">Our approach</a>
+        <a href="./case-studies.html">Case studies</a>
+        <a href="./people.html">People</a>
+        <a href="./ontology.html" aria-current="page">Ontology</a>
+        <a href="https://agentic.vanderwel.au/">Agentic AI</a>
+        <a class="contact-link arrow diagonal" href="#contact">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="essay">
+      <header class="page-hero">
+        <div class="wrap">
+          <p class="eyebrow">Data modelling</p>
+          <h1>What is an ontology, and haven’t we been doing this for 50 years?</h1>
+          <div class="byline">
+            <img src="./assets/team/stefan.jpg" alt="" width="48" height="48" />
+            <a href="./people.html#stefan-van-der-wel">Stefan van der Wel</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap prose">
+        <p>Two addresses can be identical for twenty years and mean quite different things.</p>
+        <p>You live at 12 King Street. You insure the house. Each year your insurer posts the renewal notice to 12 King Street.</p>
+        <p>Then you take a job interstate. You’re keeping the house, but from now on you’d like your mail sent to 8 Park Road.</p>
+        <table aria-label="Addresses on the insurance records before and after the move">
+          <thead>
+            <tr><th scope="col">Address</th><th scope="col">Before the move</th><th scope="col">After the move</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Send mail to</th><td>12 King St</td><td><strong>8 Park Rd</strong></td></tr>
+            <tr><th scope="row">House insured</th><td>12 King St</td><td>12 King St</td></tr>
+          </tbody>
+        </table>
+        <p>You’ve moved. The house hasn’t.</p>
+        <p>If I put 8 Park Road in both boxes, I’ve given the insurer two perfectly valid addresses. I’ve also told them they’re insuring the wrong house.</p>
+
+        <h2>What would you draw on a whiteboard?</h2>
+        <p>I’d draw a person, a policy and a house. The person holds the policy. The policy covers the house.</p>
+        <p>Now I can ask two quite different questions. Where do I send this person’s mail? Where’s the house this policy covers?</p>
+        <p>That sketch is a <strong>conceptual model</strong>. It describes the things we care about and how they relate to one another. We haven’t had to decide what software to buy.</p>
+        <p>In 1976, Peter Chen published <a href="https://doi.org/10.1145/320434.320440">a paper on the entity-relationship model</a>. The rather grand term “entity” covers things like you and your house. The interesting bit, for my money, is what you write on the lines between them.</p>
+        <p>Try adding your bank to the sketch. It might lend you the money to buy the house, sell you the insurance and collect the premium. Draw a single line marked “related to” and you’ve lost most of what you knew.</p>
+
+        <h2>How many houses are we insuring?</h2>
+        <p>Suppose you and your partner hold the policy jointly. I ask for a list of policyholders and the houses they insure. Your name appears next to 12 King Street. So does your partner’s.</p>
+        <p>If I count the lines, I’ve counted your house twice.</p>
+        <p>When I look at a table of data, the first thing I want to know is what one row represents. Here it tells me who holds a particular policy. To count houses I need to count each insured property once, however many names appear on the paperwork.</p>
+        <p>We can take the relationships we drew on the whiteboard and use them to build a <strong>semantic model</strong> for reporting. We tell it how to count houses and how to count policyholders. Now we can get two correct answers from the same list. One house. Two policyholders.</p>
+        <p>A <strong>semantic layer</strong> lets different reports use those calculations without each author having to work them out again.</p>
+        <p>Even the word “semantic” has been around in database design for a while. Michael Hammer and Dennis McLeod published <a href="https://doi.org/10.1145/319587.319588">a semantic database model in 1981</a>. They were interested in how much of the meaning people understood could be expressed in the database design itself.</p>
+
+        <h2>So where does ontology come in?</h2>
+        <p>An <strong>ontology</strong> sets out what the things in our sketch mean, how they relate and what we can conclude from those relationships.</p>
+        <p>Say the insurer offers separate cover for houses and flats. Both are types of residential property. A garage can be insured too, but on its own it doesn’t count as a home.</p>
+        <p>Now ask for all the residential properties in the path of a bushfire. If we’ve given the computer those definitions in a form it can reason with, it can include both houses and flats. Nobody has to remember to list them in every search.</p>
+        <p>And we’d better use the address of the property. You’re safely interstate. Your house is still in the path of the fire.</p>
+        <p>You could do that with an ordinary database. I would, in most cases.</p>
+        <p>It gets more interesting when one insurer buys another. One system calls a flat a unit. The other uses “unit” for anything from an apartment to a factory unit. Someone has to work out which of those records belong in the search. An ontology gives both teams a common set of definitions to map their records to.</p>
+        <p>If you then connect the actual people, policies and properties using those definitions, you have the beginnings of a <strong>knowledge graph</strong>. You can follow the connections from a house in the fire zone to the policy that covers it and on to the people you need to contact.</p>
+
+        <h2>What’s new about it?</h2>
+        <p>Database designers came at this problem from one direction. AI researchers came at it from another. They wanted <a href="https://tomgruber.org/writing/definition-of-ontology.pdf">different programs to share knowledge</a> without each having to know how the others stored it. Both groups had to do much the same work we did on the whiteboard.</p>
+        <p>What I find interesting about <a href="https://www.palantir.com/docs/foundry/ontology/core-concepts/">Palantir’s Ontology</a> is that you can also define what people and software are allowed to <em>do</em> with the things in the model.</p>
+        <p>For instance, I could give an AI agent permission to change a postal address. Changing the property covered by a policy might require a new quote and your acceptance of the premium. I’d make those separate operations and give the agent access only to the first.</p>
+        <p>The distinction on the whiteboard has become a limit on what the software can change.</p>
+
+        <h2>Would I buy an ontology platform?</h2>
+        <p>If two reports disagree about how many houses we insure, I’d start with the two reports.</p>
+        <p>Often a well-designed database and a short definition in <a href="https://docs.getdbt.com/docs/build/semantic-models">dbt</a>, a tool data engineers use, will do. You can write that definition in a plain text format called YAML. The hard bit is getting everyone to agree on what to count.</p>
+        <p>If a dozen systems need to share those definitions and several applications need to act on them, I’d look at what a dedicated platform would save us. I’d also look at what we already own. <a href="https://learn.microsoft.com/en-us/fabric/iq/ontology/overview">Microsoft Fabric</a>, for example, lets you start an ontology from an existing Power BI semantic model.</p>
+        <p>Either way, I’d give the team building it a very small test.</p>
+        <p>Send my renewal notice to 8 Park Road. Then show me which house I’ve insured.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer id="contact" class="footer">
+    <div class="wrap">
+      <div class="enquiry">
+        <h2>Let’s talk.</h2>
+        <a class="arrow diagonal" href="mailto:contact@qualiapartners.com.au">contact@qualiapartners.com.au</a>
+      </div>
+      <div class="footer-base">
+        <a class="brand" href="./index.html" aria-label="Qualia Partners home">
+          <img src="./assets/wordmark.webp" alt="Qualia Partners" width="720" height="141" loading="lazy" />
+        </a>
+        <a class="arrow" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <script src="./script.js"></script>
+</body>
+</html>
