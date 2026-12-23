@@ -219,6 +219,27 @@ details p { margin: -.35rem 1rem 1.9rem 0; max-width: 55ch; color: var(--text); 
 .essay th { color: var(--ink); font-weight: 600; }
 .essay thead { background: var(--light); }
 .essay td strong { color: var(--blue); }
+.model { margin-block: 1.8em; }
+.model svg {
+  display: block;
+  width: 100%;
+  max-height: 19rem;
+  background: var(--light);
+  font-size: 19px;
+  fill: var(--text);
+  text-anchor: middle;
+}
+.model .drawing { stroke: var(--blue); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.model rect { fill: white; }
+.model .guide { stroke-dasharray: 2 6; }
+.model .node { fill: var(--ink); font-weight: 600; }
+.model .result { fill: var(--blue); font-weight: 650; }
+.model figcaption { font-size: .9em; line-height: 1.5; margin-top: .7em; }
+.model figcaption strong { color: var(--ink); }
+.essay .disciplines { line-height: 1.45; }
+.disciplines :is(th, td) { vertical-align: top; }
+.disciplines tbody th { width: 24%; }
+.disciplines td:first-of-type { width: 35%; }
 
 /* Case studies */
 .case-index { display: flex; flex-wrap: wrap; gap: 1rem 2.25rem; padding-block: 2rem; color: var(--blue); font-weight: 550; }
@@ -388,6 +409,14 @@ li::marker { color: var(--blue); }
   .person-bio, .person .text-link { grid-column: 1 / -1; }
   .essay table { font-size: .86em; }
   .essay th, .essay td { padding-inline: .25em; }
+  .essay .disciplines { display: block; font-size: 1em; }
+  .disciplines thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .disciplines tbody, .disciplines tr { display: block; }
+  .disciplines tr { border-top: 1px solid var(--line); padding-block: 1em; }
+  .essay .disciplines :is(th, td) { display: block; width: auto; padding: 0; border: none; }
+  .disciplines tbody th { font-size: 1.1em; }
+  .disciplines td { margin-top: .4em; }
+  .disciplines td:first-of-type { color: var(--blue); }
   .footer-base { padding-block: 1.6rem; gap: .75rem; }
   .footer-base .brand { width: min(44vw, 10rem); }
   .footer-base .arrow { font-size: .86rem; gap: .45rem; }

@@ -66,8 +66,34 @@
 
         <h2>What would you draw on a whiteboard?</h2>
         <p>I’d draw a person, a policy and a house. The person holds the policy. The policy covers the house.</p>
+        <figure class="model">
+          <svg viewBox="0 0 460 210" role="img" aria-label="A person holds a policy that covers a house. Mail goes to the person at 8 Park Road. The house stays at 12 King Street.">
+            <g class="drawing">
+              <circle cx="62" cy="39" r="13"/>
+              <path d="M39 78v-6a23 18 0 0 1 46 0v6Z"/>
+              <path d="M210 23h28l13 13v43h-41Z M237 23v14h14 M220 49h21m-21 10h21m-21 10h12"/>
+              <path d="M367 48l31-25 31 25m-54-6v37h46V42m-30 37V58h14v21"/>
+              <path d="M104 63h85m-8-7 8 7-8 7 M272 63h78m-8-7 8 7-8 7"/>
+              <path class="guide" d="M62 121v24h25m311-24v24h-25"/>
+            </g>
+            <text x="146" y="49">holds</text>
+            <text x="311" y="49">covers</text>
+            <g class="node">
+              <text x="62" y="109">Person</text>
+              <text x="230" y="109">Policy</text>
+              <text x="398" y="109">House</text>
+            </g>
+            <text x="130" y="151">Mail to</text>
+            <text x="316" y="151">Located at</text>
+            <g class="result">
+              <text x="130" y="184">8 Park Road</text>
+              <text x="316" y="184">12 King Street</text>
+            </g>
+          </svg>
+          <figcaption><strong>Conceptual model.</strong> Follow the lines to see which address belongs to which part of the story.</figcaption>
+        </figure>
         <p>Now I can ask two quite different questions. Where do I send this person’s mail? Where’s the house this policy covers?</p>
-        <p>That sketch is a <strong>conceptual model</strong>. It describes the things we care about and how they relate to one another. We haven’t had to decide what software to buy.</p>
+        <p>That sketch is a <strong>conceptual model</strong>. It describes the things we care about and how they relate to one another.</p>
         <p>In 1976, Peter Chen published <a href="https://doi.org/10.1145/320434.320440">a paper on the entity-relationship model</a>. The rather grand term “entity” covers things like you and your house. The interesting bit, for my money, is what you write on the lines between them.</p>
         <p>Can two people hold the same policy? Can one policy cover several houses? How do I tell one house from another? Working out those rules and identifiers gives us a <strong>logical model</strong>. Deciding which tables and columns to store them in and how to look them up quickly takes us into <strong>physical design</strong>.</p>
         <p>I should be able to change the database without having to explain to you again what a house is.</p>
@@ -76,7 +102,32 @@
         <p>Suppose you and your partner hold the policy jointly. I ask for a list of policyholders and the houses they insure. Your name appears next to 12 King Street. So does your partner’s.</p>
         <p>If I count the lines, I’ve counted your house twice.</p>
         <p>When I look at a table of data, the first thing I want to know is what one row represents. Here it tells me who holds a particular policy. To count houses I need to count each insured property once, however many names appear on the paperwork.</p>
-        <p>We can take the relationships we drew on the whiteboard and use them to build a <strong>semantic model</strong> for reporting. We tell it how to count houses and how to count policyholders. Now we can get two correct answers from the same list. One house. Two policyholders.</p>
+        <p>For a monthly report I might record each premium payment once, with the date, policy and property it relates to. The payment is a <strong>fact</strong>. The month and the suburb are two ways to group payments, or <strong>dimensions</strong>. That’s <strong>dimensional modelling</strong>.</p>
+        <p>A <strong>semantic model</strong> tells the reporting tool what to count. Take our list of names and houses. Count each person once and you get two policyholders. Count each property once and you get one house.</p>
+        <figure class="model">
+          <svg viewBox="0 0 460 212" role="img" aria-label="You and your partner each hold policy 42. Both records point to the same house at 12 King Street. Counting distinct people gives two, policies one and houses one.">
+            <g class="drawing">
+              <rect x="13" y="20" width="137" height="44" rx="8"/>
+              <rect x="13" y="84" width="137" height="44" rx="8"/>
+              <path d="M150 42h9q13 0 13 14v36q0 14-13 14h-9M172 74h20m90 0h68"/>
+              <rect x="192" y="41" width="90" height="66" rx="8"/>
+              <path d="M342 65l30-24 30 24m-52-6v36h44V59m-29 36V75h14v20"/>
+            </g>
+            <g class="node">
+              <text x="81" y="49">You</text>
+              <text x="81" y="113">Your partner</text>
+              <text x="237" y="69">Policy</text>
+              <text x="237" y="92">42</text>
+              <text x="372" y="122">12 King St</text>
+            </g>
+            <g class="result">
+              <text x="81" y="182">2 people</text>
+              <text x="237" y="182">1 policy</text>
+              <text x="372" y="182">1 house</text>
+            </g>
+          </svg>
+          <figcaption><strong>Semantic model.</strong> The answer depends on what you’re counting. A second name on the policy doesn’t add a second house.</figcaption>
+        </figure>
         <p>Now suppose you paid for the policy today but your cover starts next Monday. Should your house appear in today’s count?</p>
         <p>Sales might quite reasonably count the sale today. The team working out what a storm tonight could cost the insurer would leave the house out.</p>
         <p>I’d call one measure “policies sold” and the other “houses on cover”. Agreeing on those definitions and who can change them is part of <strong>data governance</strong>. A <strong>semantic layer</strong> lets reports share the calculations.</p>
@@ -90,7 +141,31 @@
         <p>Now ask for all the residential properties in the path of a bushfire. If we’ve given the computer those definitions in a form it can reason with, it can include both houses and flats. Nobody has to remember to list them in every search.</p>
         <p>And we’d better use the address of the property. You’re safely interstate. Your house is still in the path of the fire.</p>
         <p>Suppose another team adds townhouses to the model as a type of house. We’ve already said that a house is a type of residential property. A <a href="https://www.w3.org/TR/owl2-primer/Overview.html">reasoning engine</a> can put those two facts together and include townhouses in the search. That’s called <strong>inference</strong>.</p>
-        <p>You can do that with an ordinary database. I probably would. The appeal of a formal ontology is that different programs can draw the same conclusions from the same rules.</p>
+        <figure class="model">
+          <svg viewBox="0 0 460 252" role="img" aria-label="A townhouse is a type of house. Houses and flats are types of residential property. It follows that a townhouse is a residential property.">
+            <g class="drawing">
+              <rect x="104" y="16" width="252" height="44" rx="8"/>
+              <rect x="41" y="109" width="160" height="40" rx="8"/>
+              <rect x="259" y="109" width="160" height="40" rx="8"/>
+              <rect x="41" y="198" width="160" height="40" rx="8"/>
+              <path d="M121 109V60m-7 8 7-8 7 8m211 41V60m-7 8 7-8 7 8M121 198v-49m-7 8 7-8 7 8"/>
+              <path class="guide" d="M201 218h218q21 0 21-21V59q0-21-21-21h-63"/>
+              <path d="M364 31l-8 7 8 7"/>
+            </g>
+            <g class="node">
+              <text x="230" y="45">Residential property</text>
+              <text x="121" y="136">House</text>
+              <text x="339" y="136">Flat</text>
+              <text x="121" y="225">Townhouse</text>
+            </g>
+            <text x="185" y="91">is a</text>
+            <text x="286" y="91">is a</text>
+            <text x="185" y="181">is a</text>
+            <text class="result" x="320" y="202">so it’s also a</text>
+          </svg>
+          <figcaption><strong>Ontology.</strong> Read from the bottom up. The dotted line shows what follows from the two facts on the left.</figcaption>
+        </figure>
+        <p>You can do that with an ordinary database too. The appeal of a formal ontology is that different programs can draw the same conclusions from the same rules.</p>
         <p>It gets more interesting when one insurer buys another. One system calls a flat a unit. The other uses “unit” for anything from an apartment to a factory unit. Someone has to work out which of those records belong in the search. An ontology gives both teams a common set of definitions to map their records to.</p>
         <p>If you then connect the actual people, policies and properties using those definitions, you have the beginnings of a <strong>knowledge graph</strong>. You can follow the connections from a house in the fire zone to the policy that covers it and on to the people you need to contact.</p>
 
@@ -104,16 +179,55 @@
         <h2>So what’s new?</h2>
         <p>Database designers wanted to describe the business accurately. AI researchers wanted <a href="https://tomgruber.org/writing/definition-of-ontology.pdf">different programs to share knowledge</a>. Software developers wanted to make sure you couldn’t renew a policy by changing a date.</p>
         <p>In a large insurer I’d expect to find the sketch in a design document, the counting rules in a reporting tool and the renewal rules buried somewhere in the policy system. Ask how they fit together and you’ll probably get the name of a person.</p>
-        <p>What I like about <a href="https://www.palantir.com/docs/foundry/ontology/core-concepts/">Palantir’s Ontology</a> is that it brings much of that work together. Applications can use the same model of a policy and call the same operations, subject to permissions. That’s what I mean by an <strong>operational ontology</strong>.</p>
+        <p><a href="https://www.palantir.com/docs/foundry/ontology/core-concepts/">Palantir’s Ontology</a> brings much of that work together. Applications can use the same model of a policy and call the same operations, subject to permissions. That’s what I mean by an <strong>operational ontology</strong>.</p>
         <p>In call centre terms, the ontology tells you which address is which. The operational part gives you a button to change where the mail goes. It needn’t give you a button to change which house we insure.</p>
         <p>I care rather a lot about that second button if an AI agent is answering the phone.</p>
 
-        <h2>Would I buy an ontology platform?</h2>
-        <p>If two reports disagree about how many houses we insure, I’d start with the two reports.</p>
-        <p>Often a well-designed database and a short definition in <a href="https://docs.getdbt.com/docs/build/semantic-models">dbt</a>, a tool data engineers use, will do. You can write that definition in a plain text format called YAML. The hard bit is getting everyone to agree on what to count.</p>
-        <p>If a dozen systems need to share those definitions and several applications need to act on them, I’d look at what a dedicated platform would save us. I’d also look at what we already own. <a href="https://learn.microsoft.com/en-us/fabric/iq/ontology/overview">Microsoft Fabric</a>, for example, lets you start an ontology from an existing Power BI semantic model.</p>
-        <p>Either way, I’d give the team building it a very small test.</p>
-        <p>Send my renewal notice to 8 Park Road. Then show me which house I’ve insured.</p>
+        <h2>One policy, seven questions</h2>
+        <p>These ideas overlap. The first six describe different parts of the work. The last is one company’s way of putting several of them together.</p>
+        <table class="disciplines" aria-label="Seven ways to look at the same insurance policy">
+          <thead>
+            <tr><th scope="col">Discipline</th><th scope="col">Question it answers</th><th scope="col">Our policy</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Conceptual data modelling</th>
+              <td>What things exist in the business and how do they relate?</td>
+              <td>You hold a policy. The policy covers the house at 12 King Street.</td>
+            </tr>
+            <tr>
+              <th scope="row">Logical data modelling</th>
+              <td>What are their attributes, identifiers, relationships and constraints?</td>
+              <td>Policy 42 has a start date and two holders. Each person has a separate customer number.</td>
+            </tr>
+            <tr>
+              <th scope="row">Physical data modelling</th>
+              <td>How do we store and retrieve them efficiently?</td>
+              <td>We index the policy number so the insurer can find policy 42 without reading every record.</td>
+            </tr>
+            <tr>
+              <th scope="row">Dimensional modelling</th>
+              <td>How do we structure facts and dimensions for analysis?</td>
+              <td>Record each premium payment once. Group payments by month and by the suburb of the insured house.</td>
+            </tr>
+            <tr>
+              <th scope="row">Semantic layer</th>
+              <td>How do we consistently interpret and calculate business measures?</td>
+              <td>Every report counts each insured house once, even when two people hold the policy.</td>
+            </tr>
+            <tr>
+              <th scope="row">Ontology</th>
+              <td>What do these things mean, what distinguishes them and what can we infer about them?</td>
+              <td>If 12 King Street is a townhouse, it belongs in a search for residential properties.</td>
+            </tr>
+            <tr>
+              <th scope="row">Palantir Ontology</th>
+              <td>What can people and applications do with the things we’ve modelled?</td>
+              <td>The agent can redirect your mail to 8 Park Road but can’t change the house covered by policy 42.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>All I want to see through the window of the envelope is 8 Park Road. When I open it, I want to see 12 King Street under “Property insured”.</p>
       </div>
     </article>
   </main>
