@@ -69,30 +69,44 @@
         <p>Now I can ask two quite different questions. Where do I send this person’s mail? Where’s the house this policy covers?</p>
         <p>That sketch is a <strong>conceptual model</strong>. It describes the things we care about and how they relate to one another. We haven’t had to decide what software to buy.</p>
         <p>In 1976, Peter Chen published <a href="https://doi.org/10.1145/320434.320440">a paper on the entity-relationship model</a>. The rather grand term “entity” covers things like you and your house. The interesting bit, for my money, is what you write on the lines between them.</p>
-        <p>Try adding your bank to the sketch. It might lend you the money to buy the house, sell you the insurance and collect the premium. Draw a single line marked “related to” and you’ve lost most of what you knew.</p>
+        <p>Can two people hold the same policy? Can one policy cover several houses? How do I tell one house from another? Working out those rules and identifiers gives us a <strong>logical model</strong>. Deciding which tables and columns to store them in and how to look them up quickly takes us into <strong>physical design</strong>.</p>
+        <p>I should be able to change the database without having to explain to you again what a house is.</p>
 
         <h2>How many houses are we insuring?</h2>
         <p>Suppose you and your partner hold the policy jointly. I ask for a list of policyholders and the houses they insure. Your name appears next to 12 King Street. So does your partner’s.</p>
         <p>If I count the lines, I’ve counted your house twice.</p>
         <p>When I look at a table of data, the first thing I want to know is what one row represents. Here it tells me who holds a particular policy. To count houses I need to count each insured property once, however many names appear on the paperwork.</p>
         <p>We can take the relationships we drew on the whiteboard and use them to build a <strong>semantic model</strong> for reporting. We tell it how to count houses and how to count policyholders. Now we can get two correct answers from the same list. One house. Two policyholders.</p>
-        <p>A <strong>semantic layer</strong> lets different reports use those calculations without each author having to work them out again.</p>
+        <p>Now suppose you paid for the policy today but your cover starts next Monday. Should your house appear in today’s count?</p>
+        <p>Sales might quite reasonably count the sale today. The team working out what a storm tonight could cost the insurer would leave the house out.</p>
+        <p>I’d call one measure “policies sold” and the other “houses on cover”. Agreeing on those definitions and who can change them is part of <strong>data governance</strong>. A <strong>semantic layer</strong> lets reports share the calculations.</p>
         <p>Even the word “semantic” has been around in database design for a while. Michael Hammer and Dennis McLeod published <a href="https://doi.org/10.1145/319587.319588">a semantic database model in 1981</a>. They were interested in how much of the meaning people understood could be expressed in the database design itself.</p>
 
         <h2>So where does ontology come in?</h2>
-        <p>An <strong>ontology</strong> sets out what the things in our sketch mean, how they relate and what we can conclude from those relationships.</p>
+        <p>Imagine it’s your first day answering the phones at the insurer. I hand you a dictionary. It tells you what a policyholder is and what a property is. It doesn’t tell you why you might need to ask a caller for two addresses.</p>
+        <p>So I give you the sketch as well. Now you can see that we send letters to a person and insure a house. They can be in different states.</p>
+        <p>That’s the simplest way I can explain an <strong>ontology</strong>. It’s the dictionary and the sketch together, written down precisely enough for different computer programs to use.</p>
         <p>Say the insurer offers separate cover for houses and flats. Both are types of residential property. A garage can be insured too, but on its own it doesn’t count as a home.</p>
         <p>Now ask for all the residential properties in the path of a bushfire. If we’ve given the computer those definitions in a form it can reason with, it can include both houses and flats. Nobody has to remember to list them in every search.</p>
         <p>And we’d better use the address of the property. You’re safely interstate. Your house is still in the path of the fire.</p>
-        <p>You could do that with an ordinary database. I would, in most cases.</p>
+        <p>Suppose another team adds townhouses to the model as a type of house. We’ve already said that a house is a type of residential property. A <a href="https://www.w3.org/TR/owl2-primer/Overview.html">reasoning engine</a> can put those two facts together and include townhouses in the search. That’s called <strong>inference</strong>.</p>
+        <p>You can do that with an ordinary database. I probably would. The appeal of a formal ontology is that different programs can draw the same conclusions from the same rules.</p>
         <p>It gets more interesting when one insurer buys another. One system calls a flat a unit. The other uses “unit” for anything from an apartment to a factory unit. Someone has to work out which of those records belong in the search. An ontology gives both teams a common set of definitions to map their records to.</p>
         <p>If you then connect the actual people, policies and properties using those definitions, you have the beginnings of a <strong>knowledge graph</strong>. You can follow the connections from a house in the fire zone to the policy that covers it and on to the people you need to contact.</p>
 
-        <h2>What’s new about it?</h2>
-        <p>Database designers came at this problem from one direction. AI researchers came at it from another. They wanted <a href="https://tomgruber.org/writing/definition-of-ontology.pdf">different programs to share knowledge</a> without each having to know how the others stored it. Both groups had to do much the same work we did on the whiteboard.</p>
-        <p>What I find interesting about <a href="https://www.palantir.com/docs/foundry/ontology/core-concepts/">Palantir’s Ontology</a> is that you can also define what people and software are allowed to <em>do</em> with the things in the model.</p>
-        <p>For instance, I could give an AI agent permission to change a postal address. Changing the property covered by a policy might require a new quote and your acceptance of the premium. I’d make those separate operations and give the agent access only to the first.</p>
-        <p>The distinction on the whiteboard has become a limit on what the software can change.</p>
+        <h2>What can you do with a policy?</h2>
+        <p>Back on the phones, a customer asks you to renew their policy. Would you open the file, cross out the expiry date and add a year?</p>
+        <p>I hope not. You’d want to know whether the insurer had offered to renew, at what price and whether the customer had accepted.</p>
+        <p>If I were writing that software in Java or C++, I might give a policy an expiry date and a <em>renew</em> operation. The operation checks the rules before it changes the date. The rest of the program can ask the policy to renew itself, but it can’t just scribble over the date.</p>
+        <p>That’s a familiar idea in <a href="https://docs.oracle.com/javase/tutorial/java/concepts/object.html">object-oriented design</a>. A policy is a type of object. Your particular policy is an instance of it. We put what we know about it together with what we can do to it.</p>
+        <p>Notice how much more precise “renew the policy” is than “update the record”. Getting the people who write the software and the people who issue the policies to use <a href="https://martinfowler.com/bliki/UbiquitousLanguage.html">the same language</a> is a central idea in <strong>domain-driven design</strong>.</p>
+
+        <h2>So what’s new?</h2>
+        <p>Database designers wanted to describe the business accurately. AI researchers wanted <a href="https://tomgruber.org/writing/definition-of-ontology.pdf">different programs to share knowledge</a>. Software developers wanted to make sure you couldn’t renew a policy by changing a date.</p>
+        <p>In a large insurer I’d expect to find the sketch in a design document, the counting rules in a reporting tool and the renewal rules buried somewhere in the policy system. Ask how they fit together and you’ll probably get the name of a person.</p>
+        <p>What I like about <a href="https://www.palantir.com/docs/foundry/ontology/core-concepts/">Palantir’s Ontology</a> is that it brings much of that work together. Applications can use the same model of a policy and call the same operations, subject to permissions. That’s what I mean by an <strong>operational ontology</strong>.</p>
+        <p>In call centre terms, the ontology tells you which address is which. The operational part gives you a button to change where the mail goes. It needn’t give you a button to change which house we insure.</p>
+        <p>I care rather a lot about that second button if an AI agent is answering the phone.</p>
 
         <h2>Would I buy an ontology platform?</h2>
         <p>If two reports disagree about how many houses we insure, I’d start with the two reports.</p>
