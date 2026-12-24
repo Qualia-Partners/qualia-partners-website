@@ -44,18 +44,18 @@ def validate(output):
     print(f'Validated {len(pages)} pages and all local links')
 
 
-def redirect(path, title, host):
+def redirect(path, title, destination):
     path.write_text(f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} has moved</title>
-<link rel="canonical" href="https://{host}/">
-<script>location.replace("https://{host}/" + location.search + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=https://{host}/">
+<link rel="canonical" href="{destination}">
+<script>location.replace("{destination}" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url={destination}">
 </head>
-<body><p>{title} has moved to <a href="https://{host}/">{host}</a>.</p></body>
+<body><p>{title} has moved to <a href="{destination}">{destination}</a>.</p></body>
 </html>
 ''')
 
@@ -82,8 +82,8 @@ def build(output):
     else:
         print('Plausible is not configured; analytics disabled')
     (output / 'peopling').mkdir()
-    redirect(output / 'peopling/index.html', 'Peopling', 'peopling.vanderwel.au')
-    redirect(output / 'agentic.html', 'How I use AI agents', 'agentic.vanderwel.au')
+    redirect(output / 'peopling/index.html', 'Peopling', 'https://peopling.vanderwel.au/')
+    redirect(output / 'agentic.html', 'Agentic AI', 'https://qualiapartners.com.au/ontology.html')
     validate(output)
 
 

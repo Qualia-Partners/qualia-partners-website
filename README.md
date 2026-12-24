@@ -18,11 +18,9 @@ Use a new output directory for each build. The builder copies only explicit
 public files and assets, then validates local links. Source files, Git metadata
 and build tools are excluded from the deployment artifact.
 
-## Agentic AI has moved
+## Agentic AI
 
-The article and diagrams now live at https://agentic.vanderwel.au/.
-The old `/agentic.html` link redirects there, preserving query strings and
-anchors when JavaScript is available.
+Old bookmarks for `/agentic.html` lead to Qualia’s ontology article.
 
 ## Peopling has moved
 
