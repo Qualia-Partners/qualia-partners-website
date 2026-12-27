@@ -66,21 +66,27 @@ def build(output):
     output.mkdir(parents=True, exist_ok=False)
     # Explicit public site files only: never publish Git data, build tools or working notes.
     for name in ('index.html', 'people.html', 'case-studies.html', 'ontology.html',
-                 'style.css', 'script.js', 'CNAME'):
+                 'style.css', 'script.js', 'CNAME', 'robots.txt', 'sitemap.xml'):
         shutil.copy2(ROOT / name, output / name)
     shutil.copytree(ROOT / 'assets', output / 'assets')
     # Inject analytics before writing redirects so only Qualia pages are tracked.
-    analytics = (ROOT / 'scripts/plausible.html').read_text().strip()
-    if '<script' in analytics:
+    gtag = (ROOT / 'scripts/gtag.html').read_text().strip() if (ROOT / 'scripts/gtag.html').exists() else ''
+    plausible = (ROOT / 'scripts/plausible.html').read_text().strip()
+    if '<script' in plausible:
         shutil.copy2(ROOT / 'analytics.js', output / 'analytics.js')
-        for page in output.glob('*.html'):
-            content = page.read_text()
+    else:
+        print('Plausible is not configured; Plausible analytics disabled')
+    for page in output.glob('*.html'):
+        content = page.read_text()
+        if '<script' in gtag:
+            if content.count('<head>') != 1:
+                raise ValueError(f'Expected one head open tag in {page}')
+            content = content.replace('<head>', '<head>\n' + gtag, 1)
+        if '<script' in plausible:
             if content.count('</head>') != 1:
                 raise ValueError(f'Expected one head in {page}')
-            content = content.replace('</head>', analytics + '\n<script defer src="/analytics.js"></script>\n</head>', 1)
-            page.write_text(content)
-    else:
-        print('Plausible is not configured; analytics disabled')
+            content = content.replace('</head>', plausible + '\n<script defer src="/analytics.js"></script>\n</head>', 1)
+        page.write_text(content)
     (output / 'peopling').mkdir()
     redirect(output / 'peopling/index.html', 'Peopling', 'https://peopling.vanderwel.au/')
     redirect(output / 'agentic.html', 'Agentic AI', 'https://qualiapartners.com.au/ontology.html')

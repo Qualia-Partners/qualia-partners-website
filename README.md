@@ -30,11 +30,14 @@ It is no longer promoted or hosted on this website. The old `/peopling/` page
 redirects readers to the new domain. JavaScript preserves query strings and chapter
 anchors; a meta refresh and visible link provide fallbacks without JavaScript.
 
-## Analytics
+## Analytics & search indexing
 
-The site-specific installation snippet is in `scripts/plausible.html`. The build
-injects it once into each Qualia page, excluding redirects. Without a
-configured snippet, analytics stays disabled. Never put an API key here.
+The Google Analytics 4 tag (`G-Q7TR3SSMLC`) lives in `scripts/gtag.html` and the
+Plausible snippet lives in `scripts/plausible.html`. The build injects both once
+into each Qualia page, excluding redirects. Never put an API key here.
+
+`robots.txt` and `sitemap.xml` are copied directly to the site root by
+`scripts/build_site.py`.
 
 `analytics.js` tracks `Contact click` for mail and phone links. The supplied
 tracker also enables `File Download` and `Outbound Link: Click`. These measure
