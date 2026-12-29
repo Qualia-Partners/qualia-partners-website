@@ -277,6 +277,7 @@ li::marker { color: var(--blue); }
 .person-photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; filter: grayscale(1); }
 .person-role { color: var(--blue); font-size: .94rem; font-weight: 550; margin-block: .3rem .9rem; }
 .person-bio { color: var(--text); }
+.person-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: .25rem; }
 
 /* Contact */
 .enquiry { padding-block: var(--space); }
@@ -406,7 +407,7 @@ li::marker { color: var(--blue); }
   .person-photo { grid-row: span 2; }
   .person-name { align-self: end; }
   .person-role { margin: -.8rem 0 0; line-height: 1.4; font-size: .88rem; }
-  .person-bio, .person .text-link { grid-column: 1 / -1; }
+  .person-bio, .person .text-link, .person-links { grid-column: 1 / -1; }
   .essay table { font-size: .86em; }
   .essay th, .essay td { padding-inline: .25em; }
   .essay .disciplines { display: block; font-size: 1em; }
